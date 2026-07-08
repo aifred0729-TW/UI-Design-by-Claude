@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHROME — NC//UI v2.5</title>
+<meta name="description" content="The monochrome dialect of the Night City UI kit — black & white ink palettes, strict right angles, blueprint registration marks, fluid modern motion. Red speaks only when it matters.">
+<link rel="stylesheet" href="css/chrome.css">
+</head>
+<body>
+
+<div class="glowfield" aria-hidden="true"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="hub.html">NC<span class="tick">//</span>UI <span class="ver">v2.5</span></a>
+    <div class="nav-links">
+      <a href="#tokens">Tokens</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#forms">Forms</a>
+      <a href="#cards">Cards</a>
+      <a href="#data">Data</a>
+      <a href="#overlay">Overlay</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#network">Network</a>
+      <a href="#charts">Charts</a>
+      <a href="#kit">Kit</a>
+      <a href="#feed">Feed</a>
+      <a href="#states">States</a>
+      <a href="#menus">Menus</a>
+      <a href="#input2">Input+</a>
+      <a href="#bench">Bench</a>
+      <a href="#grid">Grid</a>
+      <a href="#flows">Flows</a>
+      <a href="#layout">Layout</a>
+      <a href="#netwar" style="color:var(--danger)">Netwar</a>
+      <a href="#engage" style="color:var(--danger)">Engage</a>
+      <a href="#redteam" style="color:var(--danger)">RedTeam</a>
+      <a href="hub.html" style="color:var(--danger)">⌂ Hub</a>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Theme">
+      <button id="theme-dark" class="active" aria-pressed="true">NIGHT</button>
+      <button id="theme-light" aria-pressed="false">DAY</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-tag">v2.5 CHROME // The Balanced Dialect</div>
+      <h1 class="glitch-soft">Hard <span class="a">structure</span>.<br>Fluid <span class="y">motion</span>.</h1>
+      <p class="sub">
+        Monochrome discipline: black and white carry the whole interface, red
+        speaks only when it matters. Right angles from HARDLINE, fluid motion
+        from AURORA — precision-instrument cyberpunk, not neon cyberpunk.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-accent btn-lg" onclick="document.getElementById('tokens').scrollIntoView()">Install Chrome</button>
+        <a class="btn btn-outline btn-lg" href="hub.html">Compare Variants</a>
+      </div>
+    </div>
+    <div class="panel holo reveal in">
+      <div class="holo-head"><span>SYS://MONITOR</span><span class="live"><i></i>LIVE</span></div>
+      <div class="holo-row"><span class="k">NODE</span><span class="v hl">subnet-7 // kabuki relay</span></div>
+      <div class="holo-row"><span class="k">UPTIME</span><span class="v" id="holo-uptime">00:00:00</span></div>
+      <div class="holo-row"><span class="k">THROUGHPUT</span><span class="v" id="holo-tp">2.41 MB/s</span></div>
+      <div class="holo-row"><span class="k">TRACE RISK</span><span class="v" style="color:var(--success)" id="holo-trace">3%</span></div>
+      <div class="holo-bars" id="holo-bars" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ 01 TOKENS ══════════ -->
+<section class="section" id="tokens">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://01</div>
+      <h2 class="glitch-soft">Design Tokens</h2>
+      <p>Two master palettes — ink-on-black and ink-on-white. No hue in the chrome itself; the only colors are semantic signals: Arasaka red and sync green. Click to copy.</p>
+    </div>
+    <div class="grid grid-4">
+      <button class="swatch reveal" data-var="--primary"><div class="chip" style="background:var(--primary)"></div><div class="info"><span class="n">MONO / INK</span><span class="h">--primary</span></div></button>
+      <button class="swatch reveal" data-var="--surface-hi"><div class="chip" style="background:var(--surface-hi)"></div><div class="info"><span class="n">SURFACE HI</span><span class="h">--surface-hi</span></div></button>
+      <button class="swatch reveal" data-var="--danger"><div class="chip" style="background:var(--danger)"></div><div class="info"><span class="n">DANGER / HOSTILE</span><span class="h">--danger</span></div></button>
+      <button class="swatch reveal" data-var="--arasaka"><div class="chip" style="background:var(--arasaka)"></div><div class="info"><span class="n">ARASAKA RED</span><span class="h">--arasaka</span></div></button>
+      <button class="swatch reveal" data-var="--success"><div class="chip" style="background:var(--success)"></div><div class="info"><span class="n">SUCCESS / SYNC</span><span class="h">--success</span></div></button>
+      <button class="swatch reveal" data-var="--text-dim"><div class="chip" style="background:var(--text-dim)"></div><div class="info"><span class="n">TEXT DIM</span><span class="h">--text-dim</span></div></button>
+      <button class="swatch reveal" data-var="--panel"><div class="chip" style="background:var(--panel);backdrop-filter:var(--blur)"></div><div class="info"><span class="n">PANEL</span><span class="h">--panel</span></div></button>
+      <button class="swatch reveal" data-var="--bg"><div class="chip" style="background:var(--bg)"></div><div class="info"><span class="n">BACKGROUND</span><span class="h">--bg</span></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02 BUTTONS ══════════ -->
+<section class="section" id="buttons">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://02</div>
+      <h2 class="glitch-soft">Buttons</h2>
+      <p>Strict right angles, decisive hover lift with a mild-overshoot curve — <code style="font-family:var(--font-mono);font-size:12.5px;color:var(--text)">cubic-bezier(.3,1.22,.45,1)</code>, no wobble. Hierarchy comes from ink density: solid, surface, outline, ghost.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel reveal">
+        <div class="p-label">Variants</div>
+        <div class="demo-row">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-accent">Accent</button>
+          <button class="btn btn-danger">Danger</button>
+          <button class="btn btn-arasaka">Arasaka</button>
+        </div>
+        <div class="demo-row">
+          <button class="btn">Default</button>
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <button class="btn" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Sizes &amp; States</div>
+        <div class="demo-row">
+          <button class="btn btn-accent btn-sm">Small</button>
+          <button class="btn btn-accent">Medium</button>
+          <button class="btn btn-accent btn-lg">Large</button>
+        </div>
+        <div class="demo-row">
+          <button class="btn btn-primary" id="btn-loading-demo">Initiate Breach</button>
+          <button class="btn btn-outline btn-sm" onclick="toast('net','UPLINK','Handshake done on subnet-7.')">Trigger Toast</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 FORMS ══════════ -->
+<section class="section" id="forms">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://03</div>
+      <h2 class="glitch-soft">Form Controls</h2>
+      <p>Mono-type inputs with cyan focus glow. Checkboxes draw their tick; the range thumb is a rotated chip that spins as you grab it.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel reveal">
+        <div class="p-label">Text Inputs</div>
+        <div class="demo-col">
+          <div class="field">
+            <label for="f-handle">Netrunner Handle <span class="req">*</span></label>
+            <input class="input" id="f-handle" type="text" placeholder="e.g. V, Bartmoss, Alt" autocomplete="username">
+            <span class="hint">Visible on the local net.</span>
+          </div>
+          <div class="field">
+            <label for="f-pass">ICE Passphrase <span class="req">*</span></label>
+            <div class="input-group">
+              <input class="input" id="f-pass" type="password" placeholder="••••••••••••" autocomplete="current-password">
+              <button class="affix" id="pass-toggle" aria-label="Show passphrase">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="field invalid" id="f-mail-field">
+            <label for="f-mail">Corp E-Mail</label>
+            <input class="input" id="f-mail" type="email" value="v@afterlife" aria-invalid="true" aria-describedby="f-mail-err">
+            <span class="error-msg" id="f-mail-err">▲ ERR_INVALID_FORMAT — domain suffix required</span>
+          </div>
+          <div class="field">
+            <label for="f-select">District</label>
+            <div class="select-wrap">
+              <select class="input" id="f-select">
+                <option>City Center</option><option>Watson</option><option>Westbrook</option>
+                <option>Heywood</option><option>Pacifica</option><option>Santo Domingo</option><option>Badlands</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Selection &amp; Range</div>
+        <div class="demo-col">
+          <div>
+            <label class="check"><input type="checkbox" checked><span class="box"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg></span>Enable subdermal armor</label>
+            <label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg></span>Overclock Sandevistan</label>
+            <label class="check"><input type="checkbox" disabled><span class="box"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg></span>Soulkiller protocol (restricted)</label>
+          </div>
+          <div role="radiogroup" aria-label="Lifepath">
+            <label class="check radio"><input type="radio" name="lifepath" checked><span class="box"></span>Street Kid</label>
+            <label class="check radio"><input type="radio" name="lifepath"><span class="box"></span>Nomad</label>
+            <label class="check radio"><input type="radio" name="lifepath"><span class="box"></span>Corpo</label>
+          </div>
+          <div class="demo-row" style="gap:22px">
+            <label class="toggle"><input type="checkbox" checked><span class="track"></span><span class="t-label">OPTICS</span></label>
+            <label class="toggle"><input type="checkbox"><span class="track"></span><span class="t-label">STEALTH</span></label>
+            <label class="toggle"><input type="checkbox" checked><span class="track"></span><span class="t-label">COMMS</span></label>
+          </div>
+          <div class="field">
+            <label for="r-ram">RAM Allocation</label>
+            <div class="range-wrap">
+              <input type="range" class="range" id="r-ram" min="0" max="16" value="10" step="1">
+              <output for="r-ram">10/16</output>
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-heat">Heat Threshold</label>
+            <div class="range-wrap">
+              <input type="range" class="range" id="r-heat" min="0" max="100" value="65">
+              <output for="r-heat">65%</output>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 04 CARDS ══════════ -->
+<section class="section" id="cards">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://04</div>
+      <h2 class="glitch-soft">Cards</h2>
+      <p>Rarity tiers marked by a signal dash, glass panels with spring lift, and the ARASAKA corporate variant.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="panel card reveal">
+        <div class="rarity">Common</div>
+        <h3>Kiroshi Optics MK.3</h3>
+        <p class="desc">Ocular implant with threat-detection overlay and 40× optical zoom. Standard loadout.</p>
+        <div class="card-meta"><span class="badge net"><span class="dot"></span>Installed</span><span class="price">€$ 14,000</span></div>
+      </article>
+      <article class="panel card rare reveal" style="transition-delay:.07s">
+        <div class="rarity">Rare</div>
+        <h3>Militech Falcon</h3>
+        <p class="desc">Sandevistan reflex booster. Time dilation 50% for 18 seconds. Mild neural burn.</p>
+        <div class="card-meta"><span class="badge" style="color:var(--hue-purple)"><span class="dot"></span>Compatible</span><span class="price">€$ 43,500</span></div>
+      </article>
+      <article class="panel card legendary reveal" style="transition-delay:.14s">
+        <div class="rarity">Legendary</div>
+        <h3>Netdriver MK.5</h3>
+        <p class="desc">Legendary cyberdeck. Six daemon slots, quickhack spread to three targets.</p>
+        <div class="card-meta"><span class="badge idle"><span class="dot pulse"></span>Iconic</span><span class="price">€$ 138,000</span></div>
+      </article>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <article class="panel arasaka-card reveal">
+        <div style="display:flex;align-items:center;gap:13px;margin-bottom:18px">
+          <svg width="33" height="33" viewBox="0 0 40 40" fill="var(--arasaka)" style="filter:drop-shadow(0 0 6px color-mix(in srgb,var(--arasaka) 55%,transparent))" aria-hidden="true"><path d="M20 2 L38 36 L30 36 L20 16 L10 36 L2 36 Z"/><rect x="14" y="30" width="12" height="4"/></svg>
+          <div><h3>ARASAKA</h3><div class="division">COUNTER-INTEL DIVISION // 荒坂</div></div>
+        </div>
+        <div class="a-row"><span class="k">CLEARANCE</span><span>LEVEL 4 — CRIMSON</span></div>
+        <div class="a-row"><span class="k">OPERATIVE ID</span><span>AS-2077-0113</span></div>
+        <div class="a-row"><span class="k">ASSIGNMENT</span><span>NIGHT CITY HQ / FL.120</span></div>
+        <div class="a-row"><span class="k">STATUS</span><span style="color:var(--success)">ACTIVE</span></div>
+        <div style="margin-top:18px"><button class="btn btn-arasaka btn-sm">Verify Credentials</button></div>
+      </article>
+      <div class="demo-col">
+        <article class="panel agent-card reveal">
+          <div class="avatar">V</div>
+          <div class="agent-info"><h3>V // MERC</h3><div class="role">Solo · Street Cred 50 · Afterlife regular</div></div>
+          <span class="badge online" style="margin-left:auto"><span class="dot pulse"></span>Online</span>
+        </article>
+        <article class="panel agent-card reveal" style="transition-delay:.07s">
+          <div class="avatar" style="color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent);background:color-mix(in srgb,var(--danger) 12%,transparent)">S</div>
+          <div class="agent-info"><h3>SMASHER // ADAM</h3><div class="role">Full-borg security chief · Threat MAX</div></div>
+          <span class="badge hostile" style="margin-left:auto"><span class="dot pulse"></span>Hostile</span>
+        </article>
+        <article class="panel agent-card reveal" style="transition-delay:.14s">
+          <div class="avatar" style="color:var(--primary);border-color:color-mix(in srgb,var(--primary) 40%,transparent);background:color-mix(in srgb,var(--primary) 12%,transparent)">J</div>
+          <div class="agent-info"><h3>SILVERHAND // JOHNNY</h3><div class="role">Rockerboy · Engram · Wanted by Arasaka</div></div>
+          <span class="badge idle" style="margin-left:auto"><span class="dot"></span>Construct</span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 05 DATA ══════════ -->
+<section class="section" id="data">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://05</div>
+      <h2 class="glitch-soft">Data Display</h2>
+      <p>Sortable bounty database, glowing meters, segmented HP bars and round gauges — HARDLINE's data language with fluid transitions.</p>
+    </div>
+
+    <div class="panel reveal">
+      <div class="p-label">Bounty Database — click headers to sort</div>
+      <div class="table-wrap">
+        <table class="cyber-table" id="bounty-table">
+          <thead><tr>
+            <th data-k="name">Target <span class="arrow">↕</span></th>
+            <th data-k="gang">Affiliation <span class="arrow">↕</span></th>
+            <th data-k="threat">Threat <span class="arrow">↕</span></th>
+            <th data-k="bounty" class="num">Bounty €$ <span class="arrow">↕</span></th>
+            <th data-k="status">Status <span class="arrow">↕</span></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Meters</div>
+        <div class="demo-col">
+          <div class="meter">
+            <div class="meter-head"><span>RAM USAGE</span><span class="val">62%</span></div>
+            <div class="meter-track"><div class="meter-fill" style="width:62%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>UPLOAD — DAEMON.EXE</span><span class="val" style="color:var(--primary)">78%</span></div>
+            <div class="meter-track"><div class="meter-fill gold" style="width:78%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>ICE INTEGRITY</span><span class="val" style="color:var(--danger)">23%</span></div>
+            <div class="meter-track"><div class="meter-fill rose" style="width:23%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>HP — SUBDERMAL</span><span class="val" style="color:var(--danger)">7/10</span></div>
+            <div class="seg-bar">
+              <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span>
+              <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg"></span>
+              <span class="seg"></span><span class="seg"></span>
+            </div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>STAMINA BUFF</span><span class="val" style="color:var(--success)">5/10</span></div>
+            <div class="seg-bar">
+              <span class="seg on buff"></span><span class="seg on buff"></span><span class="seg on buff"></span>
+              <span class="seg on buff"></span><span class="seg on buff"></span><span class="seg"></span>
+              <span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Gauges &amp; Loaders</div>
+        <div class="demo-row" style="justify-content:space-around">
+          <div class="gauge" data-val="87">
+            <svg width="124" height="124" viewBox="0 0 124 124">
+              <circle class="track" cx="62" cy="62" r="53" fill="none" stroke-width="7"/>
+              <circle class="fill" cx="62" cy="62" r="53" fill="none" stroke-width="7" stroke-dasharray="333" stroke-dashoffset="333"/>
+            </svg>
+            <div class="gauge-val"><span><span class="gv">0</span><small>BREACH</small></span></div>
+          </div>
+          <div class="gauge gold" data-val="54">
+            <svg width="124" height="124" viewBox="0 0 124 124">
+              <circle class="track" cx="62" cy="62" r="53" fill="none" stroke-width="7"/>
+              <circle class="fill" cx="62" cy="62" r="53" fill="none" stroke-width="7" stroke-dasharray="333" stroke-dashoffset="333"/>
+            </svg>
+            <div class="gauge-val"><span><span class="gv">0</span><small>SYNC</small></span></div>
+          </div>
+        </div>
+        <div class="demo-row" style="gap:30px;margin-top:24px;align-items:center">
+          <div class="loader-dots"><i></i><i></i><i></i></div>
+          <div class="loader-ring" role="status" aria-label="Loading"></div>
+          <div style="flex:1;min-width:120px"><div class="loader-bar" role="progressbar" aria-label="Loading"></div></div>
+        </div>
+        <div style="margin-top:20px">
+          <div class="skeleton line" style="width:65%"></div>
+          <div class="skeleton line" style="width:85%"></div>
+          <div class="skeleton block" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 06 OVERLAY ══════════ -->
+<section class="section" id="overlay">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://06</div>
+      <h2 class="glitch-soft">Overlay &amp; Feedback</h2>
+      <p>Modal with a snap-in entrance, gliding tabs, smooth accordion, toasts that slide from the edge.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel reveal">
+        <div class="p-label">Overlays</div>
+        <div class="demo-row">
+          <button class="btn btn-danger" id="open-modal">Trigger Alert Modal</button>
+          <span class="tip">
+            <button class="btn btn-outline btn-sm">Hover For Intel</button>
+            <span class="tip-box" role="tooltip">Encrypted shard — decryption at 92%</span>
+          </span>
+        </div>
+        <div class="demo-row">
+          <button class="btn btn-sm" onclick="toast('success','ACCESS GRANTED','Mainframe door unlocked.')">Success</button>
+          <button class="btn btn-sm" onclick="toast('error','TRACE DETECTED','Netwatch triangulating position.')">Error</button>
+          <button class="btn btn-sm" onclick="toast('warning','LOW RAM','Quickhack queue may stall.')">Warning</button>
+        </div>
+        <div class="demo-row" style="margin-top:18px">
+          <span class="badge online"><span class="dot pulse"></span>Online</span>
+          <span class="badge hostile"><span class="dot pulse"></span>Hostile</span>
+          <span class="badge idle"><span class="dot"></span>Idle</span>
+          <span class="badge net"><span class="dot"></span>Netrunner</span>
+        </div>
+      </div>
+
+      <div class="panel tabs reveal">
+        <div class="tab-list" role="tablist" aria-label="Cyberdeck info">
+          <span class="tab-glider" aria-hidden="true"></span>
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="t1">Daemons</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="t2">Hardware</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="t3">Logs</button>
+        </div>
+        <div class="tab-panel" id="t1" role="tabpanel">
+          <h4>&gt; INSTALLED_DAEMONS</h4>
+          Icepick · Mass Vulnerability · Turret Shutdown · Datamine V3. Upload cost −2 RAM during breach window.
+        </div>
+        <div class="tab-panel" id="t2" role="tabpanel" hidden>
+          <h4>&gt; DECK_SPECS</h4>
+          Netwatch Netdriver MK.5 — 11 base RAM, 6 slots, +40% spread range. Buffer size 8.
+        </div>
+        <div class="tab-panel" id="t3" role="tabpanel" hidden>
+          <h4>&gt; SYS_LOG</h4>
+          04:12 breach OK · 04:13 trace evaded · 04:17 DATAMINE returned 1,204 eddies.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel accordion reveal" style="margin-top:20px">
+      <div class="acc-item open">
+        <button class="acc-head" aria-expanded="true">Why "the balanced dialect"?<span class="chev">&gt;</span></button>
+        <div class="acc-body"><div><p>CHROME keeps HARDLINE's identity markers — right angles, mono data type, the terminal — but swaps neon for monochrome ink and instant snaps for AURORA's fluid easing. Structure says cyberpunk; palette says precision instrument.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false">What is the signature detail?<span class="chev">&gt;</span></button>
+        <div class="acc-body"><div><p>Strict right angles everywhere, marked by <strong>blueprint "+" registration marks</strong> straddling the top-left and bottom-right corner of every panel — the printer's mark for perfect alignment. They brighten and scale slightly on hover. Hairline rules, dashed dividers and mono index labels carry the rest of the detail work.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false">How aggressive is the motion?<span class="chev">&gt;</span></button>
+        <div class="acc-body"><div><p>Two curves: <code>--ease-out</code> for reveals and content, <code>--ease-snap</code> — a mild-overshoot bezier (1.22 peak) — for interactive elements. Faster than AURORA (180–340ms), smoother than HARDLINE. Reduced-motion collapses everything to instant.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 07 TERMINAL ══════════ -->
+<section class="section" id="terminal">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://07</div>
+      <h2 class="glitch-soft">Terminal</h2>
+      <p>Same shell as the other variants. Try <code style="font-family:var(--font-mono);color:var(--accent)">help</code>, <code style="font-family:var(--font-mono);color:var(--accent)">scan</code> or <code style="font-family:var(--font-mono);color:var(--accent)">hack arasaka</code>.</p>
+    </div>
+    <div class="panel terminal reveal">
+      <div class="term-bar">
+        <span class="cdot" style="background:var(--danger)"></span>
+        <span class="cdot" style="background:var(--primary)"></span>
+        <span class="cdot" style="background:var(--success)"></span>
+        <span style="margin-left:10px">chrome-shell — ICEbreaker v9.5 // subnet-7 encrypted</span>
+      </div>
+      <div class="term-body" id="term-body" aria-live="polite"></div>
+      <div class="term-input-row">
+        <span class="ps1">❯</span>
+        <input id="term-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command input">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 NETWORK ══════════ -->
+<section class="section" id="network">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://08</div>
+      <h2 class="glitch-soft">Network Topology</h2>
+      <p>Node-link visualizations for subnets, botnets and infrastructure maps. Drag nodes on the 2D map, click one to flag it compromised. Drag the 3D graph to rotate it.</p>
+    </div>
+
+    <div class="panel reveal">
+      <div class="p-label">Subnet Map — drag nodes · click to flag compromised</div>
+      <div class="topo-legend">
+        <span><i class="lg-sq"></i>NODE</span>
+        <span><i class="lg-sq hot"></i>COMPROMISED</span>
+        <span><i class="lg-ln"></i>LINK</span>
+        <span><i class="lg-pk"></i>PACKET</span>
+      </div>
+      <svg id="topo2d" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" aria-label="Interactive subnet topology map"></svg>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">3D Topology — drag to rotate</div>
+        <canvas id="topo3d" height="340" aria-label="Rotating 3D network graph"></canvas>
+        <div class="topo3d-meta"><span id="t3d-meta">NODES 26 · EDGES — · θ 0.0°</span><span style="color:var(--danger)">■ ARASAKA-GW</span></div>
+      </div>
+      <div class="panel reveal" style="transition-delay:.07s">
+        <div class="p-label">Proximity Radar</div>
+        <div class="radar" aria-label="Radar sweep">
+          <div class="sweep"></div>
+          <div class="blips" id="radar-blips"></div>
+        </div>
+        <div class="radar-read" id="radar-read">
+          <div>CONTACTS: <span style="color:var(--text)">4</span> · HOSTILE: <span style="color:var(--danger)">1</span></div>
+          <div>RANGE 400M · SWEEP 4.0S</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 09 CHARTS ══════════ -->
+<section class="section" id="charts">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://09</div>
+      <h2 class="glitch-soft">Charts &amp; Analytics</h2>
+      <p>Monochrome data language: ink density encodes value, red marks anomalies. Hover any chart for exact readings.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="panel kpi reveal"><div class="k-label">EDDIES / 30D</div><div class="k-val">€$ 84.2K</div><div class="k-delta up">▲ 12.4%</div><svg class="k-spark" data-trend="up" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+      <div class="panel kpi reveal" style="transition-delay:.05s"><div class="k-label">BREACHES</div><div class="k-val">1,204</div><div class="k-delta up">▲ 3.1%</div><svg class="k-spark" data-trend="up2" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+      <div class="panel kpi reveal" style="transition-delay:.1s"><div class="k-label">TRACE EXPOSURE</div><div class="k-val">0.8%</div><div class="k-delta up">▼ 41%</div><svg class="k-spark" data-trend="down" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+      <div class="panel kpi reveal" style="transition-delay:.15s"><div class="k-label">UPTIME</div><div class="k-val">99.97%</div><div class="k-delta down">▼ 0.01%</div><svg class="k-spark" data-trend="flat" viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Signal Strength — 24H <span class="chart-read" id="line-read">— hover to inspect</span></div>
+        <svg id="linechart" viewBox="0 0 520 200" preserveAspectRatio="none" aria-label="Signal strength line chart"></svg>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Daemon Uploads / Week <span class="chart-read" id="bar-read">— hover to inspect</span></div>
+        <svg id="barchart" viewBox="0 0 520 200" aria-label="Weekly daemon uploads bar chart"></svg>
+      </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Attribute Hexagon</div>
+        <svg id="radarchart" viewBox="0 0 260 240" aria-label="Attribute radar chart" style="display:block;margin:0 auto;max-width:280px"></svg>
+      </div>
+      <div class="panel reveal" style="transition-delay:.07s">
+        <div class="p-label">RAM Load</div>
+        <div class="donut" id="donut"><div class="donut-val"><span id="donut-val">0%</span><small>10.9 / 16 UNITS</small></div></div>
+        <div class="donut-legend">
+          <span><i style="background:var(--text)"></i>ALLOCATED</span>
+          <span><i style="background:var(--border)"></i>FREE</span>
+        </div>
+      </div>
+      <div class="panel reveal" style="transition-delay:.14s">
+        <div class="p-label">Breach Activity — 16 Weeks <span class="chart-read" id="hm-read"></span></div>
+        <div class="heatmap" id="heatmap" aria-label="Activity heatmap"></div>
+        <div class="hm-scale"><span>LESS</span><i style="opacity:.08"></i><i style="opacity:.3"></i><i style="opacity:.55"></i><i style="opacity:.8"></i><i style="opacity:1"></i><span>MORE</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 10 KIT ══════════ -->
+<section class="section" id="kit">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://10</div>
+      <h2 class="glitch-soft">Navigation &amp; Input Kit</h2>
+      <p>Wayfinding and specialist inputs: breadcrumbs, pagination, process steps, command palette (<kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd>), tag input, OTP.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel reveal">
+        <div class="p-label">Wayfinding</div>
+        <div class="demo-col">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="#kit">NET</a><span>/</span><a href="#kit">SUBNET-7</a><span>/</span><a href="#kit">KABUKI-RELAY</a><span>/</span><b>NODE-42</b>
+          </nav>
+          <div class="steps" id="steps">
+            <div class="step done"><i>1</i><span>IDENTIFY</span></div>
+            <div class="step current"><i>2</i><span>BREACH</span></div>
+            <div class="step"><i>3</i><span>EXTRACT</span></div>
+            <div class="step"><i>4</i><span>VANISH</span></div>
+          </div>
+          <div class="demo-row">
+            <button class="btn btn-sm" id="step-prev">◂ Back</button>
+            <button class="btn btn-primary btn-sm" id="step-next">Advance ▸</button>
+          </div>
+          <nav class="pager" id="pager" aria-label="Pagination">
+            <button class="pg" data-pg="prev" aria-label="Previous page">◂</button>
+            <button class="pg on">1</button><button class="pg">2</button><button class="pg">3</button>
+            <span class="pg-gap">…</span><button class="pg">12</button>
+            <button class="pg" data-pg="next" aria-label="Next page">▸</button>
+          </nav>
+          <div class="segctl" id="segctl" role="group" aria-label="Mode">
+            <button class="on">SCAN</button><button>BREACH</button><button>EXTRACT</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Specialist Inputs</div>
+        <div class="demo-col">
+          <div class="demo-row" style="gap:16px">
+            <button class="btn btn-outline btn-sm" id="cmdk-open">Command Palette</button>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-faint)"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd></span>
+          </div>
+          <div class="field">
+            <label>Daemon Tags</label>
+            <div class="tags" id="tags">
+              <input id="tag-input" type="text" placeholder="type + enter…" aria-label="Add tag">
+            </div>
+            <span class="hint">Enter to add · Backspace to remove last</span>
+          </div>
+          <div class="field">
+            <label>RAM Units</label>
+            <div class="numstep">
+              <button id="num-dec" aria-label="Decrease">−</button>
+              <output id="num-val">8</output>
+              <button id="num-inc" aria-label="Increase">+</button>
+              <span class="ns-max">/ 16</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Access Code</label>
+            <div class="otp" id="otp">
+              <input class="otp-i" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+              <input class="otp-i" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+              <input class="otp-i" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+              <input class="otp-i" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+              <input class="otp-i" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 11 FEED ══════════ -->
+<section class="section" id="feed">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://11</div>
+      <h2 class="glitch-soft">Structure &amp; Feeds</h2>
+      <p>Hierarchies and live streams: file tree, tailing log, operation timeline, notification inbox.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel reveal">
+        <div class="p-label">File Tree</div>
+        <ul class="tree" id="tree">
+          <li class="dir open"><button>▸ /deck</button>
+            <ul>
+              <li class="dir open"><button>▸ /daemons</button>
+                <ul>
+                  <li><span>icepick.d</span><em>4.2K</em></li>
+                  <li><span>mass_vuln.d</span><em>7.9K</em></li>
+                  <li class="hot"><span>soulkiller.d</span><em>LOCKED</em></li>
+                </ul>
+              </li>
+              <li class="dir"><button>▸ /shards</button>
+                <ul>
+                  <li><span>militech_intel.shard</span><em>2.1M</em></li>
+                  <li><span>arasaka_ledger.shard</span><em>890K</em></li>
+                </ul>
+              </li>
+              <li><span>config.ncos</span><em>1.2K</em></li>
+              <li><span>trace.log</span><em>412K</em></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Log Stream — live · hover to pause</div>
+        <div class="logstream" id="logstream" aria-live="off"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Operation Timeline</div>
+        <div class="timeline">
+          <div class="tl-item done"><i></i><div><b>04:02 — CONTRACT ACCEPTED</b><p>Fixer: Rogue · Target: Arasaka warehouse subnet</p></div></div>
+          <div class="tl-item done"><i></i><div><b>04:11 — PERIMETER BREACHED</b><p>ICE bypassed in 0.4s, no trace signature left</p></div></div>
+          <div class="tl-item current"><i></i><div><b>04:17 — DATAMINE RUNNING</b><p>Extracting shard 2 of 3 · 68% complete</p></div></div>
+          <div class="tl-item"><i></i><div><b>--:-- — EXFIL</b><p>Route via kabuki relay pending</p></div></div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label" style="display:flex;justify-content:space-between;align-items:center">
+          <span style="display:flex;align-items:center;gap:8px">Notifications</span>
+        </div>
+        <div class="notif-tools">
+          <div class="avstack" aria-label="Online operatives">
+            <span>V</span><span>RG</span><span>JD</span><span class="more">+4</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="notif-all">Mark all read</button>
+        </div>
+        <div class="notif-list" id="notif-list">
+          <button class="notif unread"><i></i><div><b>Trace attempt blocked</b><p>Netwatch probe deflected at kabuki relay — 2 min ago</p></div></button>
+          <button class="notif unread hot"><i></i><div><b>ARASAKA counter-intrusion</b><p>BLACK ICE signature detected on subnet-7 — 9 min ago</p></div></button>
+          <button class="notif unread"><i></i><div><b>Daemon upload complete</b><p>DATAMINE_V3 returned 1,204 eddies — 24 min ago</p></div></button>
+          <button class="notif"><i></i><div><b>Ripperdoc appointment</b><p>Vik confirmed sandevistan calibration — 1 h ago</p></div></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 12 STATES ══════════ -->
+<section class="section" id="states">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://12</div>
+      <h2 class="glitch-soft">States &amp; Edge Cases</h2>
+      <p>Upload zones, empty states, failure screens and a custom context menu — right-click the marked area.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="panel reveal">
+        <div class="p-label">Upload</div>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload shard">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+          <b>DROP SHARD OR CLICK</b>
+          <span>.shard · .d · max 4MB</span>
+          <div class="dz-bar"><i id="dz-fill"></i></div>
+        </div>
+        <input type="file" id="dz-file" hidden>
+      </div>
+      <div class="panel reveal" style="transition-delay:.07s">
+        <div class="p-label">Empty State</div>
+        <div class="empty">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M17.5 14v7M14 17.5h7" stroke-dasharray="2 2"/></svg>
+          <b>NO DAEMONS INSTALLED</b>
+          <p>Scan the local subnet to discover installable daemons.</p>
+          <button class="btn btn-outline btn-sm" onclick="toast('net','SCANNING','Sweeping 192.168.77.0/24 …')">Scan Subnet</button>
+        </div>
+      </div>
+      <div class="panel reveal" style="transition-delay:.14s">
+        <div class="p-label">Failure</div>
+        <div class="err-panel">
+          <div class="err-code glitch-soft">404</div>
+          <b>NODE NOT FOUND</b>
+          <p>The relay you're looking for was burned or never existed.</p>
+          <button class="btn btn-primary btn-sm" onclick="toast('warning','RECONNECTING','Rerouting via fallback relay…')">Reconnect</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:20px">
+      <div class="p-label">Context Menu — right-click inside</div>
+      <div class="ctx-area" id="ctx-area">
+        <span>⌖ RIGHT-CLICK ANYWHERE IN THIS ZONE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 13 MENUS & OVERLAYS ══════════ -->
+<section class="section" id="menus">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://13</div>
+      <h2 class="glitch-soft">Menus &amp; Overlays II</h2>
+      <p>Dropdown with nested submenu, anchored popover, slide-over drawer, hold-to-confirm and undoable actions. The right-click menu in CHR://12 now nests two levels deep with checkbox and radio items.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel reveal" style="overflow:visible">
+        <div class="p-label">Menus</div>
+        <div class="demo-row">
+          <div class="dd" id="dd">
+            <button class="btn btn-outline" id="dd-btn" aria-haspopup="menu" aria-expanded="false">Actions ▾</button>
+            <div class="ctx-menu dd-menu" role="menu">
+              <div class="mi-cap">NODE OPS</div>
+              <button class="mi"><span>Ping relay</span><kbd class="kbd">P</kbd></button>
+              <button class="mi"><span>Trace route</span><kbd class="kbd">T</kbd></button>
+              <div class="mi-sub">
+                <button class="mi has-sub" aria-haspopup="menu"><span>Export as</span><i>▸</i></button>
+                <div class="ctx-menu sub" role="menu">
+                  <button class="mi"><span>.shard</span></button>
+                  <button class="mi"><span>.json</span></button>
+                  <button class="mi"><span>.ncos dump</span></button>
+                </div>
+              </div>
+              <hr>
+              <button class="mi hot"><span>Purge cache</span></button>
+            </div>
+          </div>
+          <div class="pop" id="pop">
+            <button class="btn" id="pop-btn" aria-expanded="false">Intel Popover</button>
+            <div class="popover" role="dialog" aria-label="Intel">
+              <b>ENCRYPTED SHARD</b>
+              <p>Decryption at 92%. Source traced to a Militech convoy manifest, badlands route 7.</p>
+              <div class="pop-row"><span>CONFIDENCE</span><span style="color:var(--text)">HIGH</span></div>
+            </div>
+          </div>
+        </div>
+        <p style="font-family:var(--font-mono);font-size:11px;color:var(--text-faint);margin-top:16px;letter-spacing:.08em">
+          ▸ SUBMENUS OPEN ON HOVER — CLICK ALSO WORKS FOR TOUCH · EDGE-AWARE FLIP
+        </p>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Safety Patterns</div>
+        <div class="banner" id="banner">
+          <span class="b-dot"></span>
+          <span class="b-msg"><b>SUBNET ADVISORY —</b> Netwatch activity elevated in Watson until 06:00.</span>
+          <button id="banner-x" aria-label="Dismiss advisory">✕</button>
+        </div>
+        <div class="demo-row" style="margin-top:18px">
+          <button class="btn btn-accent" id="drawer-open">Open Detail Drawer</button>
+          <button class="btn btn-sm" id="undo-btn">Delete Shard (undoable)</button>
+        </div>
+        <div class="demo-row">
+          <button class="btn btn-danger hold-btn" id="hold-btn">
+            <i class="hold-fill"></i><span>HOLD TO PURGE DECK</span>
+          </button>
+          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);letter-spacing:.1em">HOLD 1.2S — RELEASING CANCELS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 14 ADVANCED INPUT ══════════ -->
+<section class="section" id="input2">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://14</div>
+      <h2 class="glitch-soft">Advanced Input</h2>
+      <p>Autocomplete, calendar, dual-range window, inline edit, secret fields, strength meter, rating and a permission matrix.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="panel reveal" style="overflow:visible">
+        <div class="p-label">Pickers</div>
+        <div class="demo-col">
+          <div class="field" style="position:relative">
+            <label for="combo-input">Target Node — autocomplete</label>
+            <input class="input" id="combo-input" placeholder="type to search…" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off">
+            <ul class="combo-list" id="combo-list" role="listbox"></ul>
+          </div>
+          <div class="field">
+            <label>Op Date <span style="color:var(--text-faint)" id="cal-out">— none selected</span></label>
+            <div class="cal" id="cal">
+              <div class="cal-head">
+                <button id="cal-prev" aria-label="Previous month">◂</button>
+                <b id="cal-title">JUL 2077</b>
+                <button id="cal-next" aria-label="Next month">▸</button>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Heat Window <output id="dr-out">25% – 75%</output></label>
+            <div class="dr" id="dr">
+              <div class="dr-track"><i id="dr-fill"></i></div>
+              <input type="range" id="dr-lo" min="0" max="100" value="25" aria-label="Lower bound">
+              <input type="range" id="dr-hi" min="0" max="100" value="75" aria-label="Upper bound">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Fields</div>
+        <div class="demo-col">
+          <div class="field">
+            <label>Callsign — click to edit</label>
+            <div class="inline-edit" id="inline-edit" tabindex="0" role="button" aria-label="Edit callsign"><span>V // AFTERLIFE</span><i>✎</i></div>
+          </div>
+          <div class="field">
+            <label>API Key</label>
+            <div class="ik" id="ik">
+              <input class="input" id="ik-input" type="password" value="nc77-4f9a-x0d2-8b3e" readonly aria-label="API key">
+              <button id="ik-eye" aria-label="Reveal key">◉</button>
+              <button id="ik-copy" aria-label="Copy key">⧉</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pw">New Passphrase — strength</label>
+            <input class="input" id="pw" type="text" placeholder="try: correct-horse-2077!">
+            <div class="pw-meter" id="pw-meter"><i></i><i></i><i></i><i></i></div>
+            <span class="hint" id="pw-label">STRENGTH: —</span>
+          </div>
+          <div class="field">
+            <label>Fixer Rating <span id="rate-out" style="color:var(--text-faint)">3/5</span></label>
+            <div class="rate" id="rate" role="radiogroup" aria-label="Rating">
+              <button aria-label="1 of 5"></button><button aria-label="2 of 5"></button><button aria-label="3 of 5"></button><button aria-label="4 of 5"></button><button aria-label="5 of 5"></button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Permission Matrix</label>
+            <table class="perm" id="perm">
+              <thead><tr><th></th><th>READ</th><th>WRITE</th><th>EXEC</th><th>PURGE</th></tr></thead>
+              <tbody>
+                <tr><td>SOLO</td><td><button class="pm on"></button></td><td><button class="pm"></button></td><td><button class="pm on"></button></td><td><button class="pm"></button></td></tr>
+                <tr><td>NETRUNNER</td><td><button class="pm on"></button></td><td><button class="pm on"></button></td><td><button class="pm on"></button></td><td><button class="pm"></button></td></tr>
+                <tr><td>FIXER</td><td><button class="pm on"></button></td><td><button class="pm"></button></td><td><button class="pm dis" disabled></button></td><td><button class="pm dis" disabled></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 15 WORKBENCH ══════════ -->
+<section class="section" id="bench">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://15</div>
+      <h2 class="glitch-soft">Workbench</h2>
+      <p>Heavy-duty patterns: market ticker, kanban, drag-to-reorder, resizable split, diff review, comms, audio deck, before/after compare, countdown and service health.</p>
+    </div>
+
+    <div class="panel ticker reveal" aria-label="Market ticker">
+      <div class="tk" id="tk"></div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:20px">
+      <div class="p-label">Contract Board — drag cards between columns</div>
+      <div class="kanban" id="kanban">
+        <div class="kb-col" data-col="BACKLOG">
+          <div class="kb-head">BACKLOG <span class="kb-n">2</span></div>
+          <div class="kb-card" draggable="true"><b>Recon Militech depot</b><span>Fixer: Regina · €$ 8K</span></div>
+          <div class="kb-card" draggable="true"><b>Trace stolen shard</b><span>Fixer: Wakako · €$ 5.5K</span></div>
+        </div>
+        <div class="kb-col" data-col="ACTIVE">
+          <div class="kb-head">ACTIVE <span class="kb-n">1</span></div>
+          <div class="kb-card hot" draggable="true"><b>Arasaka warehouse breach</b><span>Fixer: Rogue · €$ 32K · ▲ HIGH RISK</span></div>
+        </div>
+        <div class="kb-col" data-col="DONE">
+          <div class="kb-head">DONE <span class="kb-n">1</span></div>
+          <div class="kb-card" draggable="true"><b>Scav hideout cleanup</b><span>Paid · €$ 3K</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Daemon Queue — drag ⠿ to reorder</div>
+        <div class="sortlist" id="sortlist">
+          <div class="sort-item" draggable="true"><i>⠿</i><b>01 ICEPICK</b><span>cost 2 RAM</span></div>
+          <div class="sort-item" draggable="true"><i>⠿</i><b>02 MASS VULNERABILITY</b><span>cost 4 RAM</span></div>
+          <div class="sort-item" draggable="true"><i>⠿</i><b>03 TURRET SHUTDOWN</b><span>cost 3 RAM</span></div>
+          <div class="sort-item" draggable="true"><i>⠿</i><b>04 DATAMINE_V3</b><span>cost 5 RAM</span></div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Split Pane — drag the divider</div>
+        <div class="split" id="split">
+          <div class="sp-pane" id="sp-left">
+            <b>MANIFEST</b>
+            <p>convoy_7.shard<br>ledger_q3.shard<br>ice_keys.d</p>
+          </div>
+          <div class="sp-div" id="sp-div" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize panes"></div>
+          <div class="sp-pane">
+            <b>PREVIEW</b>
+            <p>MILITECH CONVOY — ROUTE 7<br>DEPART 03:40 · 4 ESCORTS<br>CARGO: PROTOTYPE SANDEVISTAN</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Diff Review — config.ncos</div>
+        <div class="diff">
+          <div class="df"><i>12</i><code>  relay = "kabuki"</code></div>
+          <div class="df del"><i>13</i><code>- trace_mask = false</code></div>
+          <div class="df add"><i>13</i><code>+ trace_mask = true</code></div>
+          <div class="df"><i>14</i><code>  ram_reserve = 2</code></div>
+          <div class="df del"><i>15</i><code>- route: direct</code></div>
+          <div class="df add"><i>15</i><code>+ route: proxy(afterlife)</code></div>
+          <div class="df"><i>16</i><code>  burn_after_read = true</code></div>
+        </div>
+        <div class="demo-row" style="margin-top:14px">
+          <button class="btn btn-primary btn-sm" onclick="toast('success','MERGED','config.ncos updated — 2 changes.')">Approve</button>
+          <button class="btn btn-ghost btn-sm" onclick="toast('warning','REJECTED','Diff discarded.')">Reject</button>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Comms — encrypted channel</div>
+        <div class="chat">
+          <div class="chat-log" id="chat-log">
+            <div class="msg them"><b>ROGUE</b>Package is in the warehouse, dock 4. Cameras loop for 90 seconds only.</div>
+            <div class="msg me"><b>V</b>Copy. Jacking in now — keep the channel open.</div>
+            <div class="msg them"><b>ROGUE</b>Don't get flatlined. Smasher was spotted on-site.</div>
+          </div>
+          <div class="chat-input">
+            <input id="chat-input" type="text" placeholder="message…" aria-label="Message">
+            <button class="btn btn-primary btn-sm" id="chat-send">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Audio Deck — SAMURAI bootleg</div>
+        <div class="audio">
+          <button class="au-play" id="au-play" aria-label="Play"><span>▶</span></button>
+          <div class="au-mid">
+            <div class="au-title">CHIPPIN' IN — LIVE AT TOTENTANZ</div>
+            <div class="au-prog" id="au-prog"><i id="au-fill"></i></div>
+            <div class="au-time"><span id="au-t">0:00</span><span>3:47</span></div>
+          </div>
+          <div class="au-eq" id="au-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="range-wrap" style="margin-top:14px">
+          <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-faint);letter-spacing:.1em">VOL</span>
+          <input type="range" class="range" id="au-vol" min="0" max="100" value="70" aria-label="Volume">
+          <output>70%</output>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Compare — ICE before / after breach</div>
+        <div class="cmp" id="cmp">
+          <div class="cmp-after"><b>AFTER</b><span>ICE 0% — 6 LAYERS DOWN</span></div>
+          <div class="cmp-before" id="cmp-before"><b>BEFORE</b><span>ICE 100% — TIER 4 BLACK</span></div>
+          <div class="cmp-handle" id="cmp-handle"></div>
+          <input type="range" id="cmp-range" min="0" max="100" value="50" aria-label="Compare position">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Countdown — trace lock in</div>
+        <div class="cd">
+          <div class="cd-ring">
+            <svg width="128" height="128" viewBox="0 0 128 128">
+              <circle cx="64" cy="64" r="54" fill="none" stroke-width="6" class="track"/>
+              <circle cx="64" cy="64" r="54" fill="none" stroke-width="6" class="fill" id="cd-fill" stroke-dasharray="339.3" stroke-dashoffset="0"/>
+            </svg>
+            <div class="cd-time" id="cd-time">60.0</div>
+          </div>
+          <div class="demo-col" style="gap:10px">
+            <button class="btn btn-primary btn-sm" id="cd-start">Start</button>
+            <button class="btn btn-ghost btn-sm" id="cd-reset">Reset</button>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);letter-spacing:.1em">RED UNDER 10S</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Service Health — last 30 sweeps</div>
+        <div class="sboard" id="sboard"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 16 DATA GRID ══════════ -->
+<section class="section" id="grid">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://16</div>
+      <h2 class="glitch-soft">Data Grid</h2>
+      <p>The full enterprise table: live filter, column sort, row multi-select with a bulk action bar, expandable detail rows, density toggle, column visibility and pagination.</p>
+    </div>
+    <div class="panel reveal" style="overflow:visible">
+      <div class="dg-toolbar">
+        <div class="dg-search">
+          <span>⌕</span>
+          <input id="dg-search" type="text" placeholder="filter operatives…" aria-label="Filter rows">
+        </div>
+        <div class="segctl dg-density" id="dg-density" role="group" aria-label="Row density">
+          <button class="on" data-d="cozy">COZY</button><button data-d="compact">COMPACT</button>
+        </div>
+        <div class="dd" id="dg-cols">
+          <button class="btn btn-sm btn-outline" id="dg-cols-btn" aria-haspopup="menu" aria-expanded="false">Columns ▾</button>
+          <div class="ctx-menu dd-menu" role="menu">
+            <button class="mi chk on" data-col="role"><span>Role</span><i class="mk">✓</i></button>
+            <button class="mi chk on" data-col="cred"><span>Street Cred</span><i class="mk">✓</i></button>
+            <button class="mi chk on" data-col="status"><span>Status</span><i class="mk">✓</i></button>
+            <button class="mi chk on" data-col="bounty"><span>Bounty</span><i class="mk">✓</i></button>
+          </div>
+        </div>
+        <button class="btn btn-sm" id="dg-export" style="margin-left:auto">Export ⭳</button>
+      </div>
+
+      <div class="dg-bulk" id="dg-bulk" hidden>
+        <span><b id="dg-count">0</b> SELECTED</span>
+        <button class="btn btn-sm" onclick="toast('net','TAGGED','Selected operatives flagged for review.')">Flag</button>
+        <button class="btn btn-sm btn-danger" onclick="toast('error','BLACKLISTED','Selected operatives blacklisted.')">Blacklist</button>
+        <button class="btn btn-ghost btn-sm" id="dg-clear" style="margin-left:auto">Clear</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dg cozy" id="dg-table">
+          <thead><tr>
+            <th class="dg-check"><button class="pm" id="dg-all" aria-label="Select all"></button></th>
+            <th class="dg-exp"></th>
+            <th data-k="name">Operative <i class="ar">↕</i></th>
+            <th data-k="role" data-col="role">Role <i class="ar">↕</i></th>
+            <th data-k="cred" data-col="cred" class="num">Cred <i class="ar">↕</i></th>
+            <th data-k="status" data-col="status">Status <i class="ar">↕</i></th>
+            <th data-k="bounty" data-col="bounty" class="num">Bounty €$ <i class="ar">↕</i></th>
+          </tr></thead>
+          <tbody id="dg-body"></tbody>
+        </table>
+      </div>
+
+      <div class="dg-foot">
+        <span id="dg-info">—</span>
+        <div class="dg-pglen">
+          ROWS
+          <div class="segctl" id="dg-len" role="group" aria-label="Rows per page">
+            <button class="on" data-n="5">5</button><button data-n="10">10</button><button data-n="20">20</button>
+          </div>
+        </div>
+        <div class="pager" id="dg-pager"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 17 FLOWS & SCHEDULING ══════════ -->
+<section class="section" id="flows">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://17</div>
+      <h2 class="glitch-soft">Flows &amp; Scheduling</h2>
+      <p>Multi-step wizard with gated validation, dual-list transfer for loadout assignment, and a Gantt mission schedule.</p>
+    </div>
+
+    <div class="panel reveal" style="margin-bottom:20px">
+      <div class="p-label">Contract Wizard</div>
+      <div class="wiz-steps" id="wiz-steps">
+        <div class="ws on"><i>1</i><span>IDENTITY</span></div>
+        <div class="ws"><i>2</i><span>LOADOUT</span></div>
+        <div class="ws"><i>3</i><span>CONFIRM</span></div>
+      </div>
+      <div class="wiz-body">
+        <div class="wiz-pane" data-step="0">
+          <div class="field">
+            <label for="wz-name">Operative Callsign <span class="req">*</span></label>
+            <input class="input" id="wz-name" placeholder="required to continue">
+            <span class="error-msg" id="wz-name-err">▲ Callsign required</span>
+          </div>
+          <div class="field">
+            <label for="wz-fixer">Fixer</label>
+            <div class="select-wrap"><select class="input" id="wz-fixer"><option>Rogue</option><option>Regina</option><option>Wakako</option><option>Dexter</option></select></div>
+          </div>
+        </div>
+        <div class="wiz-pane" data-step="1" hidden>
+          <div class="field"><label>Select daemons — at least one <span class="req">*</span></label>
+            <div class="chipset" id="wz-chips" role="group">
+              <button class="chipopt" data-v="ICEPICK">ICEPICK</button>
+              <button class="chipopt" data-v="DATAMINE">DATAMINE</button>
+              <button class="chipopt" data-v="MASS_VULN">MASS VULN</button>
+              <button class="chipopt" data-v="TURRET">TURRET SHUTDOWN</button>
+              <button class="chipopt" data-v="STEALTH">STEALTH</button>
+            </div>
+            <span class="error-msg" id="wz-chip-err">▲ Choose at least one daemon</span>
+          </div>
+        </div>
+        <div class="wiz-pane" data-step="2" hidden>
+          <div class="wiz-review" id="wz-review"></div>
+        </div>
+      </div>
+      <div class="wiz-foot">
+        <button class="btn btn-ghost btn-sm" id="wz-back" disabled>◂ Back</button>
+        <button class="btn btn-primary btn-sm" id="wz-next">Next ▸</button>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="panel reveal">
+        <div class="p-label">Loadout Transfer — double-click or use ▸ ◂</div>
+        <div class="transfer">
+          <div class="tf-col">
+            <div class="tf-head">AVAILABLE <span id="tf-a-n">6</span></div>
+            <ul class="tf-list" id="tf-avail" role="listbox" aria-label="Available"></ul>
+          </div>
+          <div class="tf-ctrl">
+            <button class="btn btn-sm" id="tf-add" aria-label="Add">▸</button>
+            <button class="btn btn-sm" id="tf-rm" aria-label="Remove">◂</button>
+          </div>
+          <div class="tf-col">
+            <div class="tf-head">EQUIPPED <span id="tf-s-n">0</span></div>
+            <ul class="tf-list" id="tf-sel" role="listbox" aria-label="Equipped"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Mission Schedule <span class="chart-read" id="gantt-read"></span></div>
+        <div class="gantt" id="gantt"></div>
+        <div class="gantt-axis" id="gantt-axis"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 18 LAYOUT & MEDIA ══════════ -->
+<section class="section" id="layout">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">CHR://18</div>
+      <h2 class="glitch-soft">Layout &amp; Media</h2>
+      <p>Vertical-tab settings, a collapsible icon sidebar, image carousel with lightbox, rotary knob, and a keyboard shortcut overlay (press <kbd class="kbd">?</kbd>).</p>
+    </div>
+
+    <div class="panel reveal" style="padding:0;overflow:hidden">
+      <div class="settings">
+        <nav class="set-nav" id="set-nav" role="tablist" aria-label="Settings">
+          <button class="on" role="tab" data-s="account">ACCOUNT</button>
+          <button role="tab" data-s="security">SECURITY</button>
+          <button role="tab" data-s="network">NETWORK</button>
+          <button role="tab" data-s="danger" class="danger">DANGER ZONE</button>
+        </nav>
+        <div class="set-body">
+          <div class="set-pane" data-s="account">
+            <div class="set-row"><div><b>Handle</b><p>Public identifier across the net</p></div><input class="input" value="V" style="max-width:160px"></div>
+            <div class="set-row"><div><b>Broadcast presence</b><p>Show online status to contacts</p></div><label class="toggle"><input type="checkbox" checked><span class="track"></span></label></div>
+            <div class="set-row"><div><b>Preferred fixer</b><p>Default contract source</p></div><div class="select-wrap"><select class="input" style="max-width:160px"><option>Rogue</option><option>Regina</option></select></div></div>
+          </div>
+          <div class="set-pane" data-s="security" hidden>
+            <div class="set-row"><div><b>Biometric lock</b><p>Require iris scan on jack-in</p></div><label class="toggle"><input type="checkbox" checked><span class="track"></span></label></div>
+            <div class="set-row"><div><b>Trace masking</b><p>Route through proxy subnets</p></div><label class="toggle"><input type="checkbox" checked><span class="track"></span></label></div>
+            <div class="set-row"><div><b>Auto-flatline dead-man</b><p>Wipe deck if heart stops</p></div><label class="toggle"><input type="checkbox"><span class="track"></span></label></div>
+          </div>
+          <div class="set-pane" data-s="network" hidden>
+            <div class="set-row"><div><b>Default relay</b><p>Primary uplink node</p></div><div class="select-wrap"><select class="input" style="max-width:160px"><option>Kabuki</option><option>Afterlife</option><option>Badlands</option></select></div></div>
+            <div class="set-row"><div><b>Bandwidth cap</b><p>Throttle to avoid detection</p></div><label class="toggle"><input type="checkbox"><span class="track"></span></label></div>
+          </div>
+          <div class="set-pane" data-s="danger" hidden>
+            <div class="set-row danger"><div><b>Purge all shards</b><p>Irreversible — wipes local storage</p></div><button class="btn btn-danger btn-sm" onclick="toast('error','PURGED','All shards wiped from deck.')">Purge</button></div>
+            <div class="set-row danger"><div><b>Burn identity</b><p>Delete callsign &amp; net presence</p></div><button class="btn btn-arasaka btn-sm" onclick="toast('error','IDENTITY BURNED','You no longer exist on the net.')">Burn</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal" style="padding:0;overflow:hidden">
+        <div class="mininav">
+          <aside class="mn-rail" id="mn-rail">
+            <button class="mn-toggle" id="mn-toggle" aria-label="Toggle sidebar" aria-expanded="true"><span class="mn-ic">≡</span><span class="mn-tx">COLLAPSE</span></button>
+            <button class="mn-item on"><span class="mn-ic">◈</span><span class="mn-tx">Dashboard</span></button>
+            <button class="mn-item"><span class="mn-ic">⧉</span><span class="mn-tx">Contracts</span></button>
+            <button class="mn-item"><span class="mn-ic">▤</span><span class="mn-tx">Inventory</span></button>
+            <button class="mn-item"><span class="mn-ic">◎</span><span class="mn-tx">Network</span><span class="mn-badge">3</span></button>
+            <button class="mn-item"><span class="mn-ic">⚙</span><span class="mn-tx">Settings</span></button>
+          </aside>
+          <div class="mn-main">
+            <b>COLLAPSIBLE ICON RAIL</b>
+            <p>Click COLLAPSE to shrink the sidebar to an icon-only rail — labels hide, tooltips take over. Common in dense operator dashboards.</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Gallery — click to enlarge</div>
+        <div class="carousel">
+          <div class="cr-track" id="cr-track"></div>
+          <button class="cr-nav prev" id="cr-prev" aria-label="Previous">◂</button>
+          <button class="cr-nav next" id="cr-next" aria-label="Next">▸</button>
+          <div class="cr-dots" id="cr-dots"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Rotary Knob — drag around</div>
+        <div class="knobwrap">
+          <div class="knob" id="knob" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-label="Signal gain">
+            <i class="knob-dial"></i>
+          </div>
+          <div class="knob-val"><span id="knob-val">40</span><small>GAIN</small></div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Access Token — QR</div>
+        <div class="qr" id="qr" aria-label="QR code"></div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-faint);text-align:center;letter-spacing:.1em;margin-top:10px">nc://auth/8f3a-2077</div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Shortcuts</div>
+        <div class="empty" style="min-height:auto;padding:16px 8px">
+          <b style="font-size:28px;color:var(--text)" class="glitch-soft">?</b>
+          <p>Press <kbd class="kbd">?</kbd> anywhere for the full keyboard shortcut overlay.</p>
+          <button class="btn btn-outline btn-sm" id="kbd-open">Show Shortcuts</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 19 NETWAR // COMMAND ══════════ -->
+<section class="section" id="netwar">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx" style="color:var(--danger)">CHR://19 // COMBAT</div>
+      <h2 class="glitch-soft">Netwar Command</h2>
+      <p>A netrunner war room. Set the alert posture, watch the live battle map trade nodes, track force disposition and the trace-race tug-of-war. Click any node on the map to storm or abandon it.</p>
+    </div>
+
+    <div class="warbar panel reveal" data-defcon="3">
+      <div class="wb-def">
+        <div class="wb-lab">ALERT POSTURE</div>
+        <div class="defcon" id="defcon" role="group" aria-label="Alert level">
+          <button data-l="5">5</button><button data-l="4">4</button>
+          <button class="on" data-l="3">3</button><button data-l="2">2</button><button data-l="1">1</button>
+        </div>
+      </div>
+      <div class="wb-stat"><div class="wb-n" id="wb-held">6</div><div class="wb-k">NODES HELD</div></div>
+      <div class="wb-stat"><div class="wb-n" id="wb-hostile" style="color:var(--danger)">4</div><div class="wb-k">HOSTILE</div></div>
+      <div class="wb-stat"><div class="wb-n" id="wb-incoming">0</div><div class="wb-k">INCOMING</div></div>
+      <div class="wb-stat"><div class="wb-n" id="wb-clock" style="font-family:var(--font-mono);font-size:20px">00:00</div><div class="wb-k">ENGAGEMENT TIME</div></div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px;--min:100%">
+      <div class="panel reveal" style="grid-column:1/-1">
+        <div class="p-label">Battle Map — click a node to storm / abandon <span class="chart-read" id="map-read"></span></div>
+        <div class="mapwrap">
+          <svg id="warmap" viewBox="0 0 820 420" preserveAspectRatio="xMidYMid meet" aria-label="Live battle map"></svg>
+          <div class="map-legend">
+            <span><i class="ml held"></i>HELD</span>
+            <span><i class="ml hostile"></i>HOSTILE</span>
+            <span><i class="ml contested"></i>CONTESTED</span>
+            <span><i class="ml neutral"></i>NEUTRAL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Order of Battle</div>
+        <div class="oob">
+          <div class="oob-side">
+            <div class="oob-head friendly">◈ YOUR FORCES</div>
+            <div class="oob-unit"><b>ICEPICK</b><span class="oob-bar"><i style="width:90%"></i></span><em>90</em></div>
+            <div class="oob-unit"><b>MASS VULN</b><span class="oob-bar"><i style="width:72%"></i></span><em>72</em></div>
+            <div class="oob-unit"><b>DATAMINE V3</b><span class="oob-bar"><i style="width:64%"></i></span><em>64</em></div>
+            <div class="oob-unit"><b>CONTAGION</b><span class="oob-bar"><i style="width:48%"></i></span><em>48</em></div>
+          </div>
+          <div class="oob-vs">VS</div>
+          <div class="oob-side">
+            <div class="oob-head hostile">▲ ARASAKA ICE</div>
+            <div class="oob-unit hot"><b>BLACK ICE</b><span class="oob-bar"><i style="width:100%"></i></span><em>100</em></div>
+            <div class="oob-unit hot"><b>KILLER</b><span class="oob-bar"><i style="width:80%"></i></span><em>80</em></div>
+            <div class="oob-unit hot"><b>HELLHOUND</b><span class="oob-bar"><i style="width:66%"></i></span><em>66</em></div>
+            <div class="oob-unit hot"><b>WISP</b><span class="oob-bar"><i style="width:40%"></i></span><em>40</em></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Trace Race — tug of war</div>
+        <div class="trace">
+          <div class="trace-ends"><span>◂ YOU TRACE SOURCE</span><span>ENEMY TRACES YOU ▸</span></div>
+          <div class="trace-bar"><i id="trace-fill"></i><span class="trace-mid"></span></div>
+          <div class="trace-pcts"><b id="trace-you">50%</b><b id="trace-them" style="color:var(--danger)">50%</b></div>
+          <div class="demo-row" style="margin-top:16px;justify-content:center">
+            <button class="btn btn-primary btn-sm" id="trace-push">▸ Push Trace (+8%)</button>
+            <button class="btn btn-outline btn-sm" id="trace-auto">Auto: ON</button>
+          </div>
+          <div class="trace-status" id="trace-status">// both sides probing — hold the line</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 20 NETWAR // ENGAGEMENT ══════════ -->
+<section class="section" id="engage">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx" style="color:var(--danger)">CHR://20 // COMBAT</div>
+      <h2 class="glitch-soft">Engagement Console</h2>
+      <p>The fight itself: peel ICE layers, spend RAM on quickhacks with cooldowns, advance the kill chain, jam the spectrum, and read the combat log. Every control is live.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="panel reveal">
+        <div class="p-label">ICE Defense Stack — breach top-down</div>
+        <div class="icestack" id="icestack"></div>
+        <div class="meter" style="margin-top:14px">
+          <div class="meter-head"><span>WALL INTEGRITY</span><span class="val" id="ice-int">100%</span></div>
+          <div class="meter-track"><div class="meter-fill rose" id="ice-int-bar" style="width:100%"></div></div>
+        </div>
+        <div class="demo-row" style="margin-top:14px">
+          <button class="btn btn-danger btn-sm" id="ice-breach">▸ Breach Layer</button>
+          <button class="btn btn-ghost btn-sm" id="ice-reset">Reset Wall</button>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Quickhack Console — RAM budget</div>
+        <div class="meter" style="margin-bottom:14px">
+          <div class="meter-head"><span>RAM</span><span class="val"><b id="ram-cur">16</b> / 16</span></div>
+          <div class="meter-track"><div class="meter-fill" id="ram-bar" style="width:100%"></div></div>
+        </div>
+        <div class="qhgrid" id="qhgrid"></div>
+        <div class="qh-hint" id="qh-hint">// select a target lock before deploying combat daemons</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Kill Chain</div>
+        <div class="killchain" id="killchain"></div>
+        <div class="demo-row" style="margin-top:16px">
+          <button class="btn btn-primary btn-sm" id="kc-adv">Advance Phase ▸</button>
+          <button class="btn btn-ghost btn-sm" id="kc-reset">Reset</button>
+          <span class="kc-now" id="kc-now">PHASE 1 / 7 — RECON</span>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">EW Spectrum — toggle jammer</div>
+        <div class="spectrum" id="spectrum" aria-hidden="true"></div>
+        <div class="demo-row" style="margin-top:14px">
+          <button class="btn btn-danger btn-sm" id="jam-btn">Engage Jammer</button>
+          <span class="spec-read" id="spec-read">BANDS CLEAR · 12 SIGNALS DETECTED</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal">
+        <div class="p-label">Combat Log — live</div>
+        <div class="combatlog" id="combatlog"></div>
+      </div>
+      <div class="demo-col">
+        <div class="panel reveal">
+          <div class="p-label">Fireteam Status</div>
+          <div class="fireteam" id="fireteam"></div>
+        </div>
+        <div class="panel reveal">
+          <div class="p-label">Engagement Score</div>
+          <div class="scoreboard">
+            <div class="sc-side"><div class="sc-lab">ATTACK</div><div class="sc-val" id="sc-atk">0</div></div>
+            <div class="sc-mid">
+              <div class="sc-round" id="sc-round">ROUND 1</div>
+              <div class="sc-timer" id="sc-timer">2:00</div>
+            </div>
+            <div class="sc-side"><div class="sc-lab" style="color:var(--danger)">DEFENSE</div><div class="sc-val" id="sc-def" style="color:var(--danger)">0</div></div>
+          </div>
+          <div class="sc-bar"><i id="sc-bar-fill" style="width:50%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 21 RED TEAM // CO-OP ══════════ -->
+<section class="section" id="redteam">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx" style="color:var(--danger)">CHR://21 // MULTI-OP</div>
+      <h2 class="glitch-soft">Red Team Ops</h2>
+      <p>A shared operation with a full fireteam of operators. Watch presence, claim targets so teammates don't collide, track live cursors on the shared board, talk over comms and hand off the session. Simulated teammates act on their own.</p>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:0">
+      <div class="panel reveal">
+        <div class="p-label">Operator Roster — <span id="rt-online" style="color:var(--success)">5</span> online</div>
+        <div class="oplist" id="oplist"></div>
+      </div>
+      <div class="panel reveal">
+        <div class="p-label">Shared Objectives</div>
+        <div class="objlist" id="objlist"></div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:20px">
+      <div class="p-label">Target Board — click to claim / release · teammates claim on their own <span class="chart-read" id="claim-read"></span></div>
+      <div class="claimboard" id="claimboard"></div>
+      <div class="claim-conflict" id="claim-conflict" hidden>
+        <span>⚠ CONFLICT</span> <b id="conflict-msg"></b>
+        <button class="btn btn-sm" id="conflict-override">Override</button>
+        <button class="btn btn-ghost btn-sm" id="conflict-cancel">Back off</button>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+      <div class="panel reveal" style="overflow:hidden">
+        <div class="p-label">Tactical Canvas — move your cursor · double-click to drop a marker</div>
+        <div class="cocanvas" id="cocanvas" aria-label="Shared tactical canvas">
+          <div class="cc-grid"></div>
+          <div class="cc-cursors" id="cc-cursors"></div>
+          <div class="cc-markers" id="cc-markers"></div>
+          <div class="cc-hint" id="cc-hint">◆ SHARED VIEW · 4 TEAMMATES CONNECTED</div>
+        </div>
+      </div>
+      <div class="demo-col">
+        <div class="panel reveal">
+          <div class="p-label">Voice Comms — hold <kbd class="kbd">SPACE</kbd> or button to talk</div>
+          <div class="voicegrid" id="voicegrid"></div>
+          <div class="demo-row" style="margin-top:14px">
+            <button class="btn btn-danger btn-sm" id="ptt-btn">◉ Push To Talk</button>
+            <label class="toggle"><input type="checkbox" id="mute-all"><span class="track"></span><span class="t-label">MUTE ALL</span></label>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <div class="p-label">Session Handoff</div>
+          <div class="handoff">
+            <div class="select-wrap" style="flex:1">
+              <select class="input" id="handoff-sel"></select>
+            </div>
+            <button class="btn btn-primary btn-sm" id="handoff-btn">Hand Off ▸</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--text-faint);margin-top:10px;font-family:var(--font-mono);letter-spacing:.03em">
+            Transfers control of the active breach to another operator. Their client takes over your daemons and target lock.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:20px">
+      <div class="p-label">Team Activity Feed — all operators</div>
+      <div class="teamfeed" id="teamfeed"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+  <button class="lb-nav prev" id="lb-prev" aria-label="Previous">◂</button>
+  <div class="lb-stage" id="lb-stage"></div>
+  <button class="lb-nav next" id="lb-next" aria-label="Next">▸</button>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<!-- keyboard shortcuts overlay -->
+<div class="kbd-overlay" id="kbd-overlay" aria-hidden="true">
+  <div class="kbd-card panel" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <div class="kbd-head"><b>KEYBOARD SHORTCUTS</b><button class="modal-close" id="kbd-close" aria-label="Close">[X]</button></div>
+    <div class="kbd-grid">
+      <div class="kbd-grp"><h5>GLOBAL</h5>
+        <div class="kbd-line"><span>Command palette</span><span><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span></div>
+        <div class="kbd-line"><span>This overlay</span><span><kbd class="kbd">?</kbd></span></div>
+        <div class="kbd-line"><span>Close / cancel</span><span><kbd class="kbd">Esc</kbd></span></div>
+        <div class="kbd-line"><span>Toggle theme</span><span><kbd class="kbd">Ctrl</kbd><kbd class="kbd">J</kbd></span></div>
+      </div>
+      <div class="kbd-grp"><h5>NAVIGATION</h5>
+        <div class="kbd-line"><span>Next / prev item</span><span><kbd class="kbd">↓</kbd><kbd class="kbd">↑</kbd></span></div>
+        <div class="kbd-line"><span>Execute</span><span><kbd class="kbd">↵</kbd></span></div>
+        <div class="kbd-line"><span>Reload weapon</span><span><kbd class="kbd">R</kbd></span></div>
+        <div class="kbd-line"><span>Resize split</span><span><kbd class="kbd">◂</kbd><kbd class="kbd">▸</kbd></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container foot-grid">
+    <div class="sig">NC<span class="a">//</span>UI v2.5 CHROME — THE BALANCED DIALECT</div>
+    <div>hard structure · fluid motion — <a href="hub.html">hub</a> · <a href="index.html">hardline</a> · <a href="glass.html">aurora</a></div>
+    <div>© 2077 NIGHT CITY DESIGN BUREAU</div>
+  </div>
+</footer>
+
+<!-- modal -->
+<div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+  <div class="modal panel" role="alertdialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h3 id="modal-title">⚠ Security Breach Detected</h3>
+      <button class="modal-close" id="modal-close" aria-label="Close dialog">[X]</button>
+    </div>
+    <div class="modal-body">
+      Netwatch counter-intrusion daemon has locked onto your signal.
+      Disconnect now or reroute through a proxy subnet. This action cannot be undone.
+      <div class="warn-code">ERR::0x2077 — TRACE 67% // SOURCE: ARASAKA ICE</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-sm" id="modal-cancel">Stay Connected</button>
+      <button class="btn btn-danger btn-sm" id="modal-confirm">Disconnect</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<!-- command palette -->
+<div class="cmdk-backdrop" id="cmdk-backdrop" aria-hidden="true">
+  <div class="cmdk panel" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmdk-head">
+      <span class="ps1">❯</span>
+      <input id="cmdk-input" type="text" placeholder="type a command…" autocomplete="off" spellcheck="false" aria-label="Search commands">
+      <kbd class="kbd">ESC</kbd>
+    </div>
+    <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+    <div class="cmdk-foot"><span><kbd class="kbd">↑↓</kbd> navigate</span><span><kbd class="kbd">↵</kbd> execute</span></div>
+  </div>
+</div>
+
+<!-- context menu (nested) -->
+<div class="ctx-menu" id="ctx-menu" role="menu" aria-hidden="true">
+  <button class="mi" role="menuitem"><span>Scan node</span><kbd class="kbd">S</kbd></button>
+  <button class="mi" role="menuitem"><span>Breach protocol</span><kbd class="kbd">B</kbd></button>
+  <div class="mi-sub">
+    <button class="mi has-sub" aria-haspopup="menu"><span>Deploy daemon</span><i>▸</i></button>
+    <div class="ctx-menu sub" role="menu">
+      <button class="mi"><span>ICEPICK</span></button>
+      <button class="mi"><span>DATAMINE_V3</span></button>
+      <button class="mi"><span>MASS VULNERABILITY</span></button>
+      <div class="mi-sub">
+        <button class="mi has-sub" aria-haspopup="menu"><span>Experimental</span><i>▸</i></button>
+        <div class="ctx-menu sub" role="menu">
+          <button class="mi"><span>SOULKILLER α</span></button>
+          <button class="mi" disabled><span>BLACKWALL GATE</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <button class="mi chk on" role="menuitemcheckbox" aria-checked="true"><span>Stealth mode</span><i class="mk">✓</i></button>
+  <button class="mi chk" role="menuitemcheckbox" aria-checked="false"><span>Auto-reroute</span><i class="mk">✓</i></button>
+  <hr>
+  <div class="mi-cap">ROUTE VIA</div>
+  <button class="mi rdo on" data-rgroup="route" role="menuitemradio" aria-checked="true"><span>Kabuki relay</span><i class="mk">■</i></button>
+  <button class="mi rdo" data-rgroup="route" role="menuitemradio" aria-checked="false"><span>Afterlife node</span><i class="mk">■</i></button>
+  <button class="mi rdo" data-rgroup="route" role="menuitemradio" aria-checked="false"><span>Badlands uplink</span><i class="mk">■</i></button>
+  <hr>
+  <button class="mi" disabled><span>Export trace log</span></button>
+  <button class="mi hot" role="menuitem"><span>Disconnect relay</span><kbd class="kbd">⌫</kbd></button>
+</div>
+
+<!-- drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true">
+  <aside class="drawer panel" role="dialog" aria-modal="true" aria-label="Node detail">
+    <div class="drawer-head">
+      <div>
+        <div class="p-label" style="margin:0">Node Detail</div>
+        <h3 style="font-size:16px;letter-spacing:.06em;margin-top:4px">RELAY-01 // KABUKI</h3>
+      </div>
+      <button class="modal-close" id="drawer-close" aria-label="Close drawer">[X]</button>
+    </div>
+    <div class="drawer-body">
+      <div class="holo-row"><span class="k">STATUS</span><span class="v" style="color:var(--success)">ONLINE</span></div>
+      <div class="holo-row"><span class="k">LATENCY</span><span class="v">12 MS</span></div>
+      <div class="holo-row"><span class="k">ICE</span><span class="v">WEAK — TIER 1</span></div>
+      <div class="holo-row"><span class="k">LAST BREACH</span><span class="v">04:17:02</span></div>
+      <div class="meter" style="margin-top:18px">
+        <div class="meter-head"><span>BANDWIDTH</span><span class="val">71%</span></div>
+        <div class="meter-track"><div class="meter-fill" style="width:71%"></div></div>
+      </div>
+      <p style="font-size:13px;color:var(--text-dim);margin-top:18px">
+        Slide-over drawers keep list context visible while inspecting a single
+        record — preferred over modals for browse-and-inspect flows.
+      </p>
+    </div>
+    <div class="drawer-foot">
+      <button class="btn btn-ghost btn-sm" id="drawer-close2">Close</button>
+      <button class="btn btn-primary btn-sm" onclick="toast('success','ROUTED','Traffic now flows through RELAY-01.')">Route Through</button>
+    </div>
+  </aside>
+</div>
+
+<script src="js/chrome.js"></script>
+</body>
+</html>

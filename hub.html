@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NC//UI HUB — Design System Control Deck</title>
+<meta name="description" content="Master control deck for the Night City UI kit — HARDLINE (cyberpunk neon), CHROME (monochrome ink), CORPO (enterprise soft) and AURORA GLASS (glassmorphism) design system variants.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Orbitron:wght@700;900&family=Chakra+Petch:wght@700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #06070d; --text: #edf1f8; --dim: #98a2b8; --faint: #5b6478;
+  --cyan: #00f0ff; --yellow: #fcee0a; --purple: #a78bfa; --pink: #ff6b9d;
+  --soft-cyan: #6ee7ff;
+  --border: rgba(255,255,255,.1);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #edeff5; --text: #171c2b; --dim: #4b5568; --faint: #8b93a8;
+  --cyan: #0284c7; --yellow: #b28a00; --soft-cyan: #0284c7;
+  --border: rgba(23,28,43,.12);
+  color-scheme: light;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  overflow-x: hidden;
+  transition: background .5s, color .5s;
+}
+/* split ambient: hard grid left, aurora right */
+body::before {
+  content: '';
+  position: fixed; inset: 0 50% 0 0;
+  background-image:
+    linear-gradient(rgba(0,240,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent);
+  mask-image: linear-gradient(90deg, #000 60%, transparent);
+  pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0 0 0 50%;
+  background:
+    radial-gradient(ellipse 60% 55% at 75% 30%, rgba(124,58,237,.22), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 60% 75%, rgba(8,145,178,.2), transparent 70%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+  pointer-events: none;
+}
+[data-theme="light"] body::before { opacity: .8; }
+
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 34px;
+  position: relative; z-index: 2;
+}
+.brand { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 17px; letter-spacing: .1em; }
+.brand .c { color: var(--cyan); }
+.theme-btn {
+  background: none; border: 1px solid var(--border);
+  color: var(--dim); cursor: pointer;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: .15em;
+  padding: 9px 18px; border-radius: 999px;
+  transition: all .25s;
+}
+.theme-btn:hover { color: var(--text); border-color: var(--dim); }
+
+.deck {
+  flex: 1;
+  display: grid; place-items: center;
+  padding: 30px 24px 60px;
+  position: relative; z-index: 1;
+}
+.deck-inner { width: 100%; max-width: 1300px; }
+.deck-head { text-align: center; margin-bottom: 44px; }
+.deck-head .sys {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  color: var(--faint); letter-spacing: .35em;
+}
+.deck-head h1 {
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 700; letter-spacing: -.02em;
+  margin-top: 12px;
+}
+.deck-head h1 .hard { font-family: 'Orbitron', sans-serif; color: var(--yellow); text-shadow: 0 0 18px rgba(252,238,10,.35); }
+.deck-head h1 .soft {
+  background: linear-gradient(90deg, var(--soft-cyan), var(--purple), var(--pink));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.deck-head p { color: var(--dim); margin-top: 14px; font-size: 16px; }
+
+.versions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+@media (max-width: 1240px) { .versions { grid-template-columns: repeat(2, 1fr); max-width: 900px; margin: 0 auto; } }
+@media (max-width: 700px) { .versions { grid-template-columns: 1fr; max-width: 560px; } }
+
+.v-card {
+  position: relative;
+  display: block;
+  text-decoration: none; color: inherit;
+  padding: 34px 32px 30px;
+  min-height: 330px;
+  transition: transform .5s cubic-bezier(.34,1.45,.5,1), box-shadow .4s, border-color .3s;
+  overflow: hidden;
+}
+.v-card:hover { transform: translateY(-8px); }
+.v-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+/* HARDLINE styling — chamfered, neon */
+.v-hard {
+  background: #0d1017;
+  border: 1px solid #2a3244;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+[data-theme="light"] .v-hard { background: #f5f6f9; border-color: #cfd5e0; }
+.v-hard:hover { border-color: var(--yellow); box-shadow: 0 0 10px rgba(252,238,10,.4), 0 0 40px rgba(252,238,10,.12); }
+.v-hard .v-tag { color: var(--yellow); }
+.v-hard h2 {
+  font-family: 'Orbitron', sans-serif; font-weight: 900;
+  font-size: 26px; letter-spacing: .05em;
+  margin: 10px 0 4px;
+}
+.v-hard .scan {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+}
+[data-theme="light"] .v-hard .scan { opacity: .3; }
+
+/* CHROME styling — monochrome ink, right angles, registration marks */
+.v-chrome {
+  background: rgba(14,14,16,.85);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 0;
+  box-shadow: 0 16px 40px -18px rgba(0,0,0,.6);
+  --ink: #f4f4f5;
+}
+[data-theme="light"] .v-chrome {
+  background: rgba(255,255,255,.88);
+  border-color: rgba(0,0,0,.18);
+  --ink: #18181b;
+}
+.v-chrome::before, .v-chrome::after {
+  content: '';
+  position: absolute;
+  width: 16px; height: 16px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat;
+  opacity: .35;
+  pointer-events: none;
+  transition: opacity .2s, transform .34s;
+}
+.v-chrome::before { top: -8px; left: -8px; }
+.v-chrome::after  { bottom: -8px; right: -8px; }
+.v-chrome:hover::before, .v-chrome:hover::after { opacity: .85; transform: scale(1.3); }
+.v-chrome:hover {
+  border-color: var(--ink);
+  box-shadow: 0 16px 40px -18px rgba(0,0,0,.6), 0 8px 30px -12px rgba(127,127,127,.35);
+}
+.v-chrome .v-tag { color: #e5001c; }
+.v-chrome h2 {
+  font-family: 'Chakra Petch', 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 26px;
+  letter-spacing: .04em; text-transform: uppercase;
+  margin: 10px 0 4px;
+  color: var(--ink);
+}
+.v-chrome .chip { border-radius: 0; }
+
+/* CORPO styling — enterprise graphite, soft rectangles, monochrome ink */
+.v-corpo {
+  background: rgba(19,21,26,.9);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px -20px rgba(0,0,0,.55);
+  --corpo-ink: #ecedef;
+}
+[data-theme="light"] .v-corpo {
+  background: rgba(255,255,255,.9);
+  border-color: rgba(17,20,26,.12);
+  --corpo-ink: #1a1d23;
+}
+.v-corpo:hover {
+  border-color: color-mix(in srgb, var(--corpo-ink) 55%, transparent);
+  box-shadow: 0 18px 42px -20px rgba(0,0,0,.6), 0 8px 30px -14px color-mix(in srgb, var(--corpo-ink) 40%, transparent);
+}
+.v-corpo .v-tag { color: var(--corpo-ink); }
+.v-corpo h2 {
+  font-weight: 700; font-size: 26px; letter-spacing: -.01em;
+  margin: 10px 0 4px;
+  color: var(--text);
+}
+.v-corpo .chip { border-radius: 999px; }
+.v-corpo .strip i { border-radius: 99px; }
+.v-corpo .launch { color: var(--corpo-ink); }
+
+/* AURORA styling — glass, rounded */
+.v-soft {
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  box-shadow: 0 22px 50px -22px rgba(0,0,0,.5);
+}
+[data-theme="light"] .v-soft { background: rgba(255,255,255,.55); }
+.v-soft:hover { border-color: rgba(110,231,255,.4); box-shadow: 0 26px 60px -20px rgba(0,0,0,.55), 0 10px 40px -8px rgba(110,231,255,.25); }
+.v-soft .v-tag { color: var(--soft-cyan); }
+.v-soft h2 {
+  font-weight: 700; font-size: 27px; letter-spacing: -.02em;
+  margin: 10px 0 4px;
+  background: linear-gradient(90deg, var(--soft-cyan), var(--purple));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.v-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .3em; }
+.v-card .ver { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--faint); }
+.v-card p.desc { color: var(--dim); font-size: 14.5px; margin-top: 14px; max-width: 40ch; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chip {
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+  letter-spacing: .08em;
+  padding: 5px 11px;
+  color: var(--dim);
+  border: 1px solid var(--border);
+}
+.v-hard .chip { clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px)); }
+.v-soft .chip { border-radius: 999px; }
+
+.launch {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 26px;
+  font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+  letter-spacing: .12em;
+  transition: gap .3s cubic-bezier(.34,1.45,.5,1);
+}
+.v-card:hover .launch { gap: 16px; }
+.v-hard .launch { color: var(--yellow); }
+.v-soft .launch { color: var(--soft-cyan); }
+
+/* preview strips */
+.strip { display: flex; gap: 6px; margin-top: 22px; }
+.strip i { height: 8px; flex: 1; }
+.v-hard .strip i { clip-path: polygon(2px 0, 100% 0, calc(100% - 2px) 100%, 0 100%); }
+.v-soft .strip i { border-radius: 99px; }
+
+.foot {
+  text-align: center;
+  padding: 0 24px 34px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+  color: var(--faint);
+  position: relative; z-index: 1;
+}
+.foot a { color: var(--dim); text-decoration: none; }
+.foot a:hover { color: var(--cyan); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .01ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">NC<span class="c">//</span>UI HUB</div>
+  <button class="theme-btn" id="theme-btn">◐ NIGHT / DAY</button>
+</div>
+
+<main class="deck">
+  <div class="deck-inner">
+    <div class="deck-head">
+      <div class="sys">DESIGN SYSTEM CONTROL DECK</div>
+      <h1><span class="hard">HARD</span> · <span style="font-family:'Chakra Petch',sans-serif;border-bottom:4px solid #e5001c">CHROME</span> · <span style="color:#9ea3ab">corpo</span> · <span class="soft">soft</span></h1>
+      <p>One component inventory · one token contract · four visual dialects. All fully interactive, all NIGHT/DAY capable.</p>
+    </div>
+
+    <div class="versions">
+      <a class="v-card v-hard" href="index.html">
+        <span class="scan"></span>
+        <div class="v-tag">◢ VARIANT 01</div>
+        <h2>HARDLINE</h2>
+        <div class="ver">v2.077 — cyberpunk neon</div>
+        <p class="desc">Chamfered edges, CP-yellow &amp; net-cyan signals, scanlines, glitch text, breach-protocol minigame. The street-level original.</p>
+        <div class="chips">
+          <span class="chip">CHAMFER</span><span class="chip">NEON GLOW</span>
+          <span class="chip">GLITCH</span><span class="chip">TERMINAL</span><span class="chip">ARASAKA</span>
+        </div>
+        <div class="strip" aria-hidden="true">
+          <i style="background:#fcee0a"></i><i style="background:#00f0ff"></i>
+          <i style="background:#ff2a55"></i><i style="background:#0aff9d"></i>
+          <i style="background:#e5001c"></i>
+        </div>
+        <span class="launch">JACK IN ▸▸</span>
+      </a>
+
+      <a class="v-card v-chrome" href="chrome.html">
+        <div class="v-tag">+ VARIANT 02</div>
+        <h2>Chrome</h2>
+        <div class="ver">v2.5 — monochrome ink</div>
+        <p class="desc">Black &amp; white carry everything; red speaks only when it matters. Right angles, registration marks, fluid snap motion — precision-instrument cyberpunk.</p>
+        <div class="chips">
+          <span class="chip">RIGHT ANGLES</span><span class="chip">REG MARKS</span>
+          <span class="chip">MONO INK</span><span class="chip">SNAP MOTION</span><span class="chip">TERMINAL</span>
+        </div>
+        <div class="strip" aria-hidden="true">
+          <i style="background:#f4f4f5"></i><i style="background:#a1a1aa"></i>
+          <i style="background:#52525b"></i><i style="background:#e5001c"></i>
+          <i style="background:#3ecf8e"></i>
+        </div>
+        <span class="launch" style="color:var(--ink,#f4f4f5)">INSTALL +⟶</span>
+      </a>
+
+      <a class="v-card v-corpo" href="corpo.html">
+        <div class="v-tag">● VARIANT 03</div>
+        <h2>Corpo</h2>
+        <div class="ver">v2.6 — enterprise soft</div>
+        <p class="desc">CHROME's component contract in boardroom clothes: graphite neutrals, soft rounded corners, strictly monochrome ink. Red retreats to true danger.</p>
+        <div class="chips">
+          <span class="chip">SOFT RADIUS</span><span class="chip">MONO INK</span>
+          <span class="chip">GRAPHITE</span><span class="chip">CALM MOTION</span><span class="chip">SENTENCE CASE</span>
+        </div>
+        <div class="strip" aria-hidden="true">
+          <i style="background:#ecedef"></i><i style="background:#9ea3ab"></i>
+          <i style="background:#5c636e"></i><i style="background:#e5484d"></i>
+          <i style="background:#34c077"></i>
+        </div>
+        <span class="launch">STEP IN ⟶</span>
+      </a>
+
+      <a class="v-card v-soft" href="glass.html">
+        <div class="v-tag">◉ VARIANT 04</div>
+        <h2>AURORA GLASS</h2>
+        <div class="ver">v3.0 — soft glassmorphism</div>
+        <p class="desc">Frosted surfaces, aurora gradients, pastel-neon signals and spring-eased motion. Same hacker soul, calmer body.</p>
+        <div class="chips">
+          <span class="chip">FROSTED</span><span class="chip">SPRING MOTION</span>
+          <span class="chip">AURORA</span><span class="chip">GRADIENT</span><span class="chip">REVEAL</span>
+        </div>
+        <div class="strip" aria-hidden="true">
+          <i style="background:linear-gradient(90deg,#6ee7ff,#a78bfa)"></i>
+          <i style="background:linear-gradient(90deg,#a78bfa,#ff6b9d)"></i>
+          <i style="background:linear-gradient(90deg,#ffd93d,#ff6b9d)"></i>
+          <i style="background:linear-gradient(90deg,#5eead4,#6ee7ff)"></i>
+        </div>
+        <span class="launch">DRIFT IN ⟶</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  NC//UI — NIGHT CITY DESIGN BUREAU · reference implementation for LLM design context ·
+  <a href="index.html">hardline</a> / <a href="chrome.html">chrome</a> / <a href="corpo.html">corpo</a> / <a href="glass.html">glass</a>
+</footer>
+
+<script>
+'use strict';
+const root = document.documentElement;
+function setTheme(m) { root.dataset.theme = m; localStorage.setItem('ncui-theme', m); }
+document.getElementById('theme-btn').addEventListener('click', () =>
+  setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+setTheme(localStorage.getItem('ncui-theme') || 'dark');
+</script>
+</body>
+</html>

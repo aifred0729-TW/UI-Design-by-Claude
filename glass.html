@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA GLASS — NC//UI v3.0</title>
+<meta name="description" content="Soft-futuristic glassmorphism variant of the Night City UI kit. Frosted surfaces, fluid spring motion, aurora gradients. Dark/light mode.">
+<link rel="stylesheet" href="css/glass.css">
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav">
+  <div class="nav-pill">
+    <a class="nav-logo" href="hub.html">NC<span class="g">//</span>UI <span class="g">v3</span></a>
+    <div class="nav-links">
+      <a href="#tokens">Tokens</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#forms">Forms</a>
+      <a href="#cards">Cards</a>
+      <a href="#data">Data</a>
+      <a href="#overlay">Overlay</a>
+      <a href="#console">Console</a>
+      <a href="chrome.html">v2.5 Chrome</a>
+      <a href="hub.html" style="color:var(--accent)">⌂ Hub</a>
+    </div>
+    <button class="theme-orb" id="theme-toggle" aria-label="Toggle theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="container" style="position:relative">
+    <span class="float-chip" style="top:-10px;left:2%;--tilt:-4deg;animation-delay:0s">signal: encrypted ▸ 2.4MB/s</span>
+    <span class="float-chip" style="top:40px;right:4%;--tilt:3deg;animation-delay:1.2s">trace: 0% — clean</span>
+    <span class="float-chip" style="bottom:-20px;left:10%;--tilt:2deg;animation-delay:2s">daemon: DATAMINE_V3 idle</span>
+
+    <div class="hero-badge"><span class="pulse-dot"></span>v3.0 AURORA — all systems nominal</div>
+    <h1>Soft interface.<br><span class="grad">Sharp intentions.</span></h1>
+    <p class="sub">
+      The Night City kit, re-skinned in frosted glass — same semantic tokens,
+      same hacker soul, now with fluid spring motion and aurora light.
+      Every component is live. Compare with v2.077 HARDLINE from the Hub.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-accent btn-lg" onclick="document.getElementById('tokens').scrollIntoView()">Explore Components</button>
+      <a class="btn btn-ghost btn-lg" href="index.html">View HARDLINE ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ 01 TOKENS ══════════ -->
+<section class="section" id="tokens">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">AUR://01</div>
+      <h2>Design Tokens</h2>
+      <p>Same semantic contract as HARDLINE, softened: pastel-neon signals over frosted surfaces. Click a swatch to copy its variable.</p>
+    </div>
+    <div class="grid grid-4" id="swatches">
+      <button class="swatch reveal" data-var="--primary"><div class="chip" style="background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 65%,var(--hue-pink)))"></div><div class="info"><span class="n">Primary / Solar</span><span class="h">--primary</span></div></button>
+      <button class="swatch reveal" data-var="--accent"><div class="chip" style="background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--hue-purple)))"></div><div class="info"><span class="n">Accent / Ice</span><span class="h">--accent</span></div></button>
+      <button class="swatch reveal" data-var="--danger"><div class="chip" style="background:linear-gradient(135deg,var(--danger),color-mix(in srgb,var(--danger) 60%,var(--hue-purple)))"></div><div class="info"><span class="n">Danger / Rose</span><span class="h">--danger</span></div></button>
+      <button class="swatch reveal" data-var="--success"><div class="chip" style="background:linear-gradient(135deg,var(--success),color-mix(in srgb,var(--success) 55%,var(--accent)))"></div><div class="info"><span class="n">Success / Mint</span><span class="h">--success</span></div></button>
+      <button class="swatch reveal" data-var="--glass"><div class="chip" style="background:var(--glass);backdrop-filter:var(--blur)"></div><div class="info"><span class="n">Glass Surface</span><span class="h">--glass</span></div></button>
+      <button class="swatch reveal" data-var="--glass-border"><div class="chip" style="background:var(--glass);border-bottom:2px solid var(--glass-border)"></div><div class="info"><span class="n">Glass Border</span><span class="h">--glass-border</span></div></button>
+      <button class="swatch reveal" data-var="--bg"><div class="chip" style="background:var(--bg)"></div><div class="info"><span class="n">Background</span><span class="h">--bg</span></div></button>
+      <button class="swatch reveal" data-var="--arasaka"><div class="chip" style="background:linear-gradient(135deg,var(--arasaka),color-mix(in srgb,var(--arasaka) 55%,#000))"></div><div class="info"><span class="n">Arasaka Rose</span><span class="h">--arasaka</span></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02 BUTTONS ══════════ -->
+<section class="section" id="buttons">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">AUR://02</div>
+      <h2>Buttons</h2>
+      <p>Gradient fills on glass, spring hover lift, squash on press — motion curve <code style="font-family:var(--font-mono);font-size:13px;color:var(--accent)">cubic-bezier(.34,1.45,.5,1)</code>.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="glass panel reveal">
+        <div class="p-label">Variants</div>
+        <div class="demo-row">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-accent">Accent</button>
+          <button class="btn btn-danger">Danger</button>
+        </div>
+        <div class="demo-row">
+          <button class="btn">Glass</button>
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <button class="btn" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="glass panel reveal">
+        <div class="p-label">Sizes &amp; States</div>
+        <div class="demo-row">
+          <button class="btn btn-accent btn-sm">Small</button>
+          <button class="btn btn-accent">Medium</button>
+          <button class="btn btn-accent btn-lg">Large</button>
+        </div>
+        <div class="demo-row">
+          <button class="btn btn-primary" id="btn-loading-demo">Sync Uplink</button>
+          <button class="btn btn-outline btn-sm" onclick="toast('net','Uplink','Handshake completed on subnet-7.')">Trigger Toast</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 FORMS ══════════ -->
+<section class="section" id="forms">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">AUR://03</div>
+      <h2>Form Controls</h2>
+      <p>Frosted inputs that float on focus. Checkboxes draw their tick, toggles stretch while pressed.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="glass panel reveal">
+        <div class="p-label">Text Inputs</div>
+        <div class="demo-col">
+          <div class="field">
+            <label for="f-handle">Netrunner handle</label>
+            <input class="input" id="f-handle" type="text" placeholder="e.g. V, Bartmoss, Alt" autocomplete="username">
+            <span class="hint">Visible across the local net.</span>
+          </div>
+          <div class="field">
+            <label for="f-pass">Passphrase</label>
+            <div class="input-group">
+              <input class="input" id="f-pass" type="password" placeholder="••••••••••••" autocomplete="current-password">
+              <button class="affix" id="pass-toggle" aria-label="Show passphrase">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="field invalid" id="f-mail-field">
+            <label for="f-mail">Corp e-mail</label>
+            <input class="input" id="f-mail" type="email" value="v@afterlife" aria-invalid="true" aria-describedby="f-mail-err">
+            <span class="error-msg" id="f-mail-err">Domain suffix required — try v@afterlife.nc</span>
+          </div>
+          <div class="field">
+            <label for="f-select">District</label>
+            <div class="select-wrap">
+              <select class="input" id="f-select">
+                <option>City Center</option><option>Watson</option><option>Westbrook</option>
+                <option>Heywood</option><option>Pacifica</option><option>Santo Domingo</option><option>Badlands</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="glass panel reveal">
+        <div class="p-label">Selection &amp; Range</div>
+        <div class="demo-col">
+          <div>
+            <label class="check"><input type="checkbox" checked><span class="box"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg></span>Subdermal armor</label>
+            <label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg></span>Overclock Sandevistan</label>
+            <label class="check"><input type="checkbox" disabled><span class="box"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6 12 13.5 4"/></svg></span>Soulkiller (restricted)</label>
+          </div>
+          <div role="radiogroup" aria-label="Lifepath">
+            <label class="check radio"><input type="radio" name="lifepath" checked><span class="box"></span>Street Kid</label>
+            <label class="check radio"><input type="radio" name="lifepath"><span class="box"></span>Nomad</label>
+            <label class="check radio"><input type="radio" name="lifepath"><span class="box"></span>Corpo</label>
+          </div>
+          <div class="demo-row" style="gap:24px">
+            <label class="toggle"><input type="checkbox" checked><span class="track"></span><span class="t-label">Optics</span></label>
+            <label class="toggle"><input type="checkbox"><span class="track"></span><span class="t-label">Stealth</span></label>
+            <label class="toggle"><input type="checkbox" checked><span class="track"></span><span class="t-label">Comms</span></label>
+          </div>
+          <div class="field">
+            <label for="r-ram">RAM allocation</label>
+            <div class="range-wrap">
+              <input type="range" class="range" id="r-ram" min="0" max="16" value="10" step="1">
+              <output for="r-ram">10/16</output>
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-heat">Heat threshold</label>
+            <div class="range-wrap">
+              <input type="range" class="range" id="r-heat" min="0" max="100" value="65">
+              <output for="r-heat">65%</output>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 04 CARDS ══════════ -->
+<section class="section" id="cards">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">AUR://04</div>
+      <h2>Cards</h2>
+      <p>Frosted panels with icon orbs, spring hover lift, and the softened ARASAKA corporate variant.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="glass card reveal">
+        <div class="icon-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Kiroshi Optics MK.3</h3>
+        <p class="desc">Ocular implant with threat-detection overlay and 40× optical zoom.</p>
+        <div class="card-meta"><span class="badge net"><span class="dot"></span>Common</span><span>€$ 14,000</span></div>
+      </article>
+      <article class="glass card reveal" style="transition-delay:.08s">
+        <div class="icon-orb" style="color:var(--hue-purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg></div>
+        <h3>Militech Falcon</h3>
+        <p class="desc">Sandevistan reflex booster. Time dilation 50% for 18 seconds.</p>
+        <div class="card-meta"><span class="badge" style="color:var(--hue-purple)"><span class="dot"></span>Rare</span><span>€$ 43,500</span></div>
+      </article>
+      <article class="glass card reveal" style="transition-delay:.16s">
+        <div class="icon-orb" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM4 10h-2M4 14h-2M22 10h-2M22 14h-2M10 4V2M14 4V2M10 22v-2M14 22v-2"/></svg></div>
+        <h3>Netdriver MK.5</h3>
+        <p class="desc">Legendary cyberdeck. Six daemon slots, three-target quickhack spread.</p>
+        <div class="card-meta"><span class="badge idle"><span class="dot pulse"></span>Legendary</span><span>€$ 138,000</span></div>
+      </article>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:22px">
+      <article class="glass arasaka-glass reveal">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="var(--arasaka)" aria-hidden="true"><path d="M20 2 L38 36 L30 36 L20 16 L10 36 L2 36 Z"/><rect x="14" y="30" width="12" height="4"/></svg>
+          <div><h3>ARASAKA</h3><div class="division">COUNTER-INTEL DIVISION // 荒坂</div></div>
+        </div>
+        <div class="a-row"><span class="k">CLEARANCE</span><span>LEVEL 4 — CRIMSON</span></div>
+        <div class="a-row"><span class="k">OPERATIVE ID</span><span>AS-2077-0113</span></div>
+        <div class="a-row"><span class="k">STATUS</span><span style="color:var(--success)">ACTIVE</span></div>
+        <div style="margin-top:20px"><button class="btn btn-danger btn-sm">Verify Credentials</button></div>
+      </article>
+      <div class="demo-col">
+        <article class="glass agent-card reveal">
+          <div class="avatar">V</div>
+          <div class="agent-info"><h3>V — Merc</h3><div class="role">Solo · Street Cred 50 · Afterlife regular</div></div>
+          <span class="badge online" style="margin-left:auto"><span class="dot pulse"></span>Online</span>
+        </article>
+        <article class="glass agent-card reveal" style="transition-delay:.08s">
+          <div class="avatar" style="background:linear-gradient(135deg,color-mix(in srgb,var(--danger) 30%,transparent),color-mix(in srgb,var(--hue-purple) 30%,transparent))">S</div>
+          <div class="agent-info"><h3>Adam Smasher</h3><div class="role">Full-borg security chief · Threat MAX</div></div>
+          <span class="badge hostile" style="margin-left:auto"><span class="dot pulse"></span>Hostile</span>
+        </article>
+        <article class="glass agent-card reveal" style="transition-delay:.16s">
+          <div class="avatar" style="background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 30%,transparent),color-mix(in srgb,var(--hue-pink) 25%,transparent))">J</div>
+          <div class="agent-info"><h3>Johnny Silverhand</h3><div class="role">Rockerboy · Engram · Wanted by Arasaka</div></div>
+          <span class="badge idle" style="margin-left:auto"><span class="dot"></span>Construct</span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 05 DATA ══════════ -->
+<section class="section" id="data">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">AUR://05</div>
+      <h2>Data Display</h2>
+      <p>Gradient meters with light sheen, round gauges, live sparklines.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="glass spark-card reveal">
+        <div class="spark-head"><span class="big">€$ 84.2k</span><span class="delta">▲ 12.4%</span></div>
+        <div class="spark-label">Eddies earned — 30 days</div>
+        <svg class="spark" data-trend="up" width="100%" height="48" viewBox="0 0 200 48" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="glass spark-card reveal" style="transition-delay:.08s">
+        <div class="spark-head"><span class="big">1,204</span><span class="delta">▲ 3.1%</span></div>
+        <div class="spark-label">Successful breaches</div>
+        <svg class="spark" data-trend="up2" width="100%" height="48" viewBox="0 0 200 48" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="glass spark-card reveal" style="transition-delay:.16s">
+        <div class="spark-head"><span class="big">0.8%</span><span class="delta down">▼ 41%</span></div>
+        <div class="spark-label">Trace exposure rate</div>
+        <svg class="spark" data-trend="down" width="100%" height="48" viewBox="0 0 200 48" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:22px">
+      <div class="glass panel reveal">
+        <div class="p-label">Meters</div>
+        <div class="demo-col">
+          <div class="meter">
+            <div class="meter-head"><span>RAM usage</span><span class="val">62%</span></div>
+            <div class="meter-track"><div class="meter-fill" style="width:62%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>Upload — daemon.exe</span><span class="val" style="color:var(--primary)">78%</span></div>
+            <div class="meter-track"><div class="meter-fill gold" style="width:78%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>ICE integrity</span><span class="val" style="color:var(--danger)">23%</span></div>
+            <div class="meter-track"><div class="meter-fill rose" style="width:23%"></div></div>
+          </div>
+          <div style="margin-top:8px">
+            <div class="skeleton line" style="width:65%"></div>
+            <div class="skeleton line" style="width:85%"></div>
+            <div class="skeleton block" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="glass panel reveal">
+        <div class="p-label">Gauges &amp; Loaders</div>
+        <svg width="0" height="0" style="position:absolute"><defs>
+          <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6ee7ff"/><stop offset="100%" stop-color="#a78bfa"/>
+          </linearGradient>
+        </defs></svg>
+        <div class="demo-row" style="justify-content:space-around">
+          <div class="gauge" data-val="87">
+            <svg width="130" height="130" viewBox="0 0 130 130">
+              <circle class="track" cx="65" cy="65" r="56" fill="none" stroke-width="8"/>
+              <circle class="fill" cx="65" cy="65" r="56" fill="none" stroke-width="8" stroke-dasharray="351.9" stroke-dashoffset="351.9"/>
+            </svg>
+            <div class="gauge-val"><span><span class="gv">0</span><small>BREACH</small></span></div>
+          </div>
+          <div class="gauge" data-val="54">
+            <svg width="130" height="130" viewBox="0 0 130 130">
+              <circle class="track" cx="65" cy="65" r="56" fill="none" stroke-width="8"/>
+              <circle class="fill" cx="65" cy="65" r="56" fill="none" stroke-width="8" stroke-dasharray="351.9" stroke-dashoffset="351.9"/>
+            </svg>
+            <div class="gauge-val"><span><span class="gv">0</span><small>SYNC</small></span></div>
+          </div>
+        </div>
+        <div class="demo-row" style="gap:32px;margin-top:26px;align-items:center">
+          <div class="loader-dots"><i></i><i></i><i></i></div>
+          <div class="loader-orb" role="status" aria-label="Loading"></div>
+          <div style="flex:1;min-width:120px"><div class="loader-bar" role="progressbar" aria-label="Loading"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 06 OVERLAY ══════════ -->
+<section class="section" id="overlay">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">AUR://06</div>
+      <h2>Overlay &amp; Feedback</h2>
+      <p>Glass modal that springs from its trigger, gliding tab indicator, smooth accordion, floating toasts.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="glass panel reveal">
+        <div class="p-label">Overlays</div>
+        <div class="demo-row">
+          <button class="btn btn-danger" id="open-modal">Trigger Alert Modal</button>
+          <span class="tip">
+            <button class="btn btn-outline btn-sm">Hover for intel</button>
+            <span class="tip-box" role="tooltip">Encrypted shard — decryption at 92%</span>
+          </span>
+        </div>
+        <div class="demo-row">
+          <button class="btn btn-sm" onclick="toast('success','Access granted','Mainframe door unlocked.')">Success</button>
+          <button class="btn btn-sm" onclick="toast('error','Trace detected','Netwatch triangulating position.')">Error</button>
+          <button class="btn btn-sm" onclick="toast('warning','Low RAM','Quickhack queue may stall.')">Warning</button>
+        </div>
+        <div class="demo-row" style="margin-top:18px">
+          <span class="badge online"><span class="dot pulse"></span>Online</span>
+          <span class="badge hostile"><span class="dot pulse"></span>Hostile</span>
+          <span class="badge idle"><span class="dot"></span>Idle</span>
+          <span class="badge net"><span class="dot"></span>Netrunner</span>
+        </div>
+      </div>
+
+      <div class="glass tabs reveal">
+        <div class="tab-list" role="tablist" aria-label="Cyberdeck info">
+          <span class="tab-glider" aria-hidden="true"></span>
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="t1">Daemons</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="t2">Hardware</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="t3">Logs</button>
+        </div>
+        <div class="tab-panel" id="t1" role="tabpanel">
+          <h4>Installed daemons</h4>
+          Icepick · Mass Vulnerability · Turret Shutdown · Datamine V3. Upload cost −2 RAM while a breach window is open.
+        </div>
+        <div class="tab-panel" id="t2" role="tabpanel" hidden>
+          <h4>Deck specs</h4>
+          Netwatch Netdriver MK.5 — 11 base RAM, 6 slots, +40% spread range. Buffer size 8.
+        </div>
+        <div class="tab-panel" id="t3" role="tabpanel" hidden>
+          <h4>System log</h4>
+          04:12 breach OK · 04:13 trace evaded · 04:17 DATAMINE returned 1,204 eddies.
+        </div>
+      </div>
+    </div>
+
+    <div class="glass reveal" style="margin-top:22px">
+      <div class="acc-item open">
+        <button class="acc-head" aria-expanded="true">Why a second skin?<span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span></button>
+        <div class="acc-body"><div><p>Same component inventory and token contract as HARDLINE, but tuned for products that want the future to feel calm: frosted glass, spring easing, aurora light instead of hard neon.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false">How is motion handled?<span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span></button>
+        <div class="acc-body"><div><p>Two easing tokens: <code>--ease-out</code> for entrances and content, <code>--ease-spring</code> (an overshoot bezier) for anything the user touches. Durations 250–550ms, and everything collapses to instant under <code>prefers-reduced-motion</code>.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false">Glass rendering cost?<span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg></span></button>
+        <div class="acc-body"><div><p><code>backdrop-filter</code> is applied only to discrete surfaces, never nested; the aurora blobs are three blurred elements animated with transform-only keyframes to stay on the compositor.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 07 CONSOLE ══════════ -->
+<section class="section" id="console">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="idx">AUR://07</div>
+      <h2>Console</h2>
+      <p>The hacker soul stays. Try <code style="font-family:var(--font-mono);color:var(--accent)">help</code>, <code style="font-family:var(--font-mono);color:var(--accent)">scan</code> or <code style="font-family:var(--font-mono);color:var(--accent)">hack arasaka</code>.</p>
+    </div>
+    <div class="glass console reveal">
+      <div class="console-bar">
+        <span class="cdot" style="background:var(--danger)"></span>
+        <span class="cdot" style="background:var(--primary)"></span>
+        <span class="cdot" style="background:var(--success)"></span>
+        <span style="margin-left:10px">aurora-shell — subnet-7 encrypted</span>
+      </div>
+      <div class="console-body" id="term-body" aria-live="polite"></div>
+      <div class="console-input">
+        <span class="ps1">❯</span>
+        <input id="term-input" type="text" autocomplete="off" spellcheck="false" aria-label="Console command input">
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="grad">NC//UI v3.0 AURORA GLASS</div>
+    <div style="margin-top:8px">frosted tokens · spring motion · same hacker soul — <a href="hub.html">back to Hub</a> · <a href="index.html">HARDLINE v2.077</a></div>
+  </div>
+</footer>
+
+<!-- modal -->
+<div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+  <div class="modal glass" role="alertdialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="m-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+    </div>
+    <h3 id="modal-title">Security breach detected</h3>
+    <div class="m-body">
+      Netwatch counter-intrusion daemon has locked onto your signal.
+      Disconnect now or reroute through a proxy subnet.
+      <div class="m-code">ERR::0x2077 — trace 67% · source: ARASAKA ICE</div>
+    </div>
+    <div class="m-foot">
+      <button class="btn btn-ghost btn-sm" id="modal-cancel">Stay connected</button>
+      <button class="btn btn-danger btn-sm" id="modal-confirm">Disconnect</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<script src="js/glass.js"></script>
+</body>
+</html>
