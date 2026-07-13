@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NIGHT CITY // UI — Cyberpunk 2077 Component Library</title>
 <meta name="description" content="Interactive Cyberpunk 2077-style UI component library. Futuristic minimal design system with dark/light mode, neon accents and ARASAKA corporate styling. Built as a design reference for LLMs and humans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ══════════ NAV ══════════ -->
 <nav class="nav">
@@ -61,7 +66,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- ══════════ 01 TOKENS ══════════ -->
 <section class="section" id="tokens">
@@ -329,7 +334,7 @@
       <div class="breach">
         <div>
           <div class="breach-timer"><i id="breach-timer-fill" style="width:100%"></i></div>
-          <div class="breach-grid" id="breach-grid" role="grid" aria-label="Breach protocol code matrix"></div>
+          <div class="breach-grid" id="breach-grid" role="group" aria-label="Breach protocol code matrix — pick codes alternating row and column"></div>
         </div>
         <div class="breach-side">
           <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-faint);letter-spacing:.15em">TARGET SEQUENCE // DATAMINE_V3</div>
@@ -357,11 +362,11 @@
       <div class="table-wrap">
         <table class="cyber-table" id="bounty-table">
           <thead><tr>
-            <th data-k="name">Target <span class="arrow">↕</span></th>
-            <th data-k="gang">Affiliation <span class="arrow">↕</span></th>
-            <th data-k="threat">Threat <span class="arrow">↕</span></th>
-            <th data-k="bounty" class="num">Bounty €$ <span class="arrow">↕</span></th>
-            <th data-k="status">Status <span class="arrow">↕</span></th>
+            <th data-k="name" scope="col" tabindex="0" aria-sort="none">Target <span class="arrow">↕</span></th>
+            <th data-k="gang" scope="col" tabindex="0" aria-sort="none">Affiliation <span class="arrow">↕</span></th>
+            <th data-k="threat" scope="col" tabindex="0" aria-sort="none">Threat <span class="arrow">↕</span></th>
+            <th data-k="bounty" scope="col" tabindex="0" aria-sort="descending" class="num">Bounty €$ <span class="arrow">↕</span></th>
+            <th data-k="status" scope="col" tabindex="0" aria-sort="none">Status <span class="arrow">↕</span></th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -488,19 +493,19 @@
     <div class="grid grid-2" style="margin-top:20px">
       <div class="tabs chamfer-sm">
         <div class="tab-list" role="tablist" aria-label="Cyberdeck info">
-          <button class="tab-btn" role="tab" aria-selected="true" data-tab="t1">Daemons</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="t2">Hardware</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="t3">Logs</button>
+          <button class="tab-btn" role="tab" id="tab-t1" aria-selected="true" aria-controls="t1" data-tab="t1">Daemons</button>
+          <button class="tab-btn" role="tab" id="tab-t2" aria-selected="false" aria-controls="t2" tabindex="-1" data-tab="t2">Hardware</button>
+          <button class="tab-btn" role="tab" id="tab-t3" aria-selected="false" aria-controls="t3" tabindex="-1" data-tab="t3">Logs</button>
         </div>
-        <div class="tab-panel" id="t1" role="tabpanel">
+        <div class="tab-panel" id="t1" role="tabpanel" aria-labelledby="tab-t1">
           <h4>&gt; INSTALLED_DAEMONS</h4>
           Icepick · Mass Vulnerability · Turret Shutdown · Datamine V3. Upload cost reduced by 2 RAM while breach window is open.
         </div>
-        <div class="tab-panel" id="t2" role="tabpanel" hidden>
+        <div class="tab-panel" id="t2" role="tabpanel" aria-labelledby="tab-t2" hidden>
           <h4>&gt; DECK_SPECS</h4>
           Netwatch Netdriver MK.5 — 11 base RAM, 6 slots, +40% spread range. Buffer size 8.
         </div>
-        <div class="tab-panel" id="t3" role="tabpanel" hidden>
+        <div class="tab-panel" id="t3" role="tabpanel" aria-labelledby="tab-t3" hidden>
           <h4>&gt; SYS_LOG</h4>
           04:12:07 breach@megabuilding-h10 OK · 04:13:55 trace evaded · 04:17:02 daemon DATAMINE returned 1,204 eddies.
         </div>
@@ -508,16 +513,16 @@
 
       <div class="accordion">
         <div class="acc-item open">
-          <button class="acc-head" aria-expanded="true">What is this library for?<span class="chev">&gt;</span></button>
-          <div class="acc-body"><div><p>A visual reference implementation of Cyberpunk 2077's UI language — built so both humans and language models can study and reuse the patterns: tokens, chamfers, glow, terminal type.</p></div></div>
+          <button class="acc-head" aria-expanded="true" aria-controls="acc-b1">What is this library for?<span class="chev">&gt;</span></button>
+          <div class="acc-body" id="acc-b1"><div><p>A visual reference implementation of Cyberpunk 2077's UI language — built so both humans and language models can study and reuse the patterns: tokens, chamfers, glow, terminal type.</p></div></div>
         </div>
         <div class="acc-item">
-          <button class="acc-head" aria-expanded="false">How does theming work?<span class="chev">&gt;</span></button>
-          <div class="acc-body"><div><p>All colors are semantic CSS custom properties on <code>:root</code>. The <code>data-theme="light"</code> attribute swaps the full token set — components never reference raw hex values.</p></div></div>
+          <button class="acc-head" aria-expanded="false" aria-controls="acc-b2">How does theming work?<span class="chev">&gt;</span></button>
+          <div class="acc-body" id="acc-b2"><div><p>All colors are semantic CSS custom properties on <code>:root</code>. The <code>data-theme="light"</code> attribute swaps the full token set — components never reference raw hex values.</p></div></div>
         </div>
         <div class="acc-item">
-          <button class="acc-head" aria-expanded="false">Is the neon accessible?<span class="chev">&gt;</span></button>
-          <div class="acc-body"><div><p>Signal colors are used for accents and large glyphs, body text stays high-contrast (≥ 4.5:1) in both themes, and <code>prefers-reduced-motion</code> disables glitch and scanline animation.</p></div></div>
+          <button class="acc-head" aria-expanded="false" aria-controls="acc-b3">Is the neon accessible?<span class="chev">&gt;</span></button>
+          <div class="acc-body" id="acc-b3"><div><p>Signal colors are used for accents and large glyphs, body text stays high-contrast (≥ 4.5:1) in both themes, and <code>prefers-reduced-motion</code> disables glitch and scanline animation.</p></div></div>
         </div>
       </div>
     </div>

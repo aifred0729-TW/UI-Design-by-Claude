@@ -35,6 +35,7 @@ $$('.hero-stat .v').forEach(el => {
 /* ---------- Random glitch pulses on headings ---------- */
 if (!reduceMotion) {
   setInterval(() => {
+    if (document.hidden) return;
     const els = $$('.glitch');
     const el = els[Math.floor(Math.random() * els.length)];
     el.classList.add('glitching');
@@ -110,14 +111,27 @@ $$('input.range').forEach(r => {
   render();
 });
 
-/* ---------- Tabs ---------- */
-$$('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const list = btn.closest('.tabs');
-    $$('.tab-btn', list).forEach(b => b.setAttribute('aria-selected', 'false'));
-    $$('.tab-panel', list).forEach(p => p.hidden = true);
-    btn.setAttribute('aria-selected', 'true');
-    $('#' + btn.dataset.tab).hidden = false;
+/* ---------- Tabs (roving focus: arrows + Home/End) ---------- */
+$$('.tab-list').forEach(list => {
+  const tabs = $$('.tab-btn', list);
+  const activate = (btn, focus = true) => {
+    tabs.forEach(b => {
+      const on = b === btn;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      $('#' + b.dataset.tab).hidden = !on;
+    });
+    if (focus) btn.focus();
+  };
+  tabs.forEach((btn, i) => {
+    btn.addEventListener('click', () => activate(btn, false));
+    btn.addEventListener('keydown', e => {
+      const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length
+        : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
+        : e.key === 'Home' ? 0
+        : e.key === 'End' ? tabs.length - 1 : null;
+      if (j !== null) { e.preventDefault(); activate(tabs[j]); }
+    });
   });
 });
 
@@ -154,6 +168,16 @@ $('#modal-confirm').addEventListener('click', () => {
 backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && backdrop.classList.contains('show')) closeModal();
+});
+/* focus trap: keep Tab / Shift+Tab inside the open modal */
+backdrop.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !backdrop.classList.contains('show')) return;
+  const foc = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', $('.modal', backdrop))
+    .filter(el => !el.disabled);
+  if (!foc.length) return;
+  const first = foc[0], last = foc[foc.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
 /* ---------- Code copy ---------- */
@@ -221,14 +245,18 @@ function renderTable() {
       <td style="color:${r.status === 'NEUTRALIZED' ? 'var(--success)' : r.status === 'PROTECTED' ? 'var(--accent)' : 'var(--text-dim)'}">${r.status}</td>
     </tr>`).join('');
 }
+function sortBy(th) {
+  const k = th.dataset.k;
+  sortDir = k === sortKey ? -sortDir : 1;
+  sortKey = k;
+  $$('#bounty-table th').forEach(h => h.setAttribute('aria-sort',
+    h === th ? (sortDir === 1 ? 'ascending' : 'descending') : 'none'));
+  renderTable();
+}
 $$('#bounty-table th').forEach(th => {
-  th.addEventListener('click', () => {
-    const k = th.dataset.k;
-    sortDir = k === sortKey ? -sortDir : 1;
-    sortKey = k;
-    $$('#bounty-table th').forEach(h => h.setAttribute('aria-sort',
-      h === th ? (sortDir === 1 ? 'ascending' : 'descending') : 'none'));
-    renderTable();
+  th.addEventListener('click', () => sortBy(th));
+  th.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(th); }
   });
 });
 renderTable();
@@ -396,9 +424,13 @@ $('#breach-reset').addEventListener('click', breachInit);
 breachInit();
 
 /* ---------- HUD: clock, ammo, live feed ---------- */
+const renderClock = () => { $('#hud-clock').textContent = new Date().toLocaleTimeString('en-GB'); };
 setInterval(() => {
-  $('#hud-clock').textContent = new Date().toLocaleTimeString('en-GB');
+  if (document.hidden) return;
+  renderClock();
 }, 1000);
+/* single visibility hook: intervals skip work while hidden; refresh clock on return */
+document.addEventListener('visibilitychange', () => { if (!document.hidden) renderClock(); });
 
 let mag = 17, reserve = 124;
 const magEl = $('#ammo-mag'), resEl = $('#ammo-res');
@@ -430,6 +462,7 @@ const feedLines = [
 ];
 const netLog = $('#net-log');
 setInterval(() => {
+  if (document.hidden) return;
   const div = document.createElement('div');
   div.textContent = `${new Date().toLocaleTimeString('en-GB')} ▸ ${feedLines[Math.floor(Math.random() * feedLines.length)]}`;
   netLog.appendChild(div);

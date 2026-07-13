@@ -14,7 +14,8 @@
    Motion: fluid ease-out, gentle snap — no overshoot drama.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+/* fonts are loaded from the HTML head (<link rel="preconnect"> + stylesheet)
+   instead of @import — avoids the render-blocking sequential fetch */
 
 :root {
   /* semantic signals */
@@ -79,7 +80,7 @@
   --surface-hi:  #e9e9e9;
   --text:        #141414;
   --text-dim:    #4b4b4b;
-  --text-faint:  #8c8c8c;
+  --text-faint:  #6f6f6f;  /* 4.8:1 on #fafafa — hints stay WCAG AA readable */
   --primary:     #141414;
   --on-primary:  #fafafa;
   --accent:      #141414;   /* ink */
@@ -102,7 +103,19 @@
 
 /* ---------- Base ---------- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; /* clear the sticky nav on anchor jumps */ }
+
+/* skip link — first tab stop, visible only on focus */
+.skip-link {
+  position: fixed; top: 10px; left: 10px; z-index: 200;
+  background: var(--text); color: var(--bg);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em;
+  padding: 10px 16px;
+  border-radius: var(--shape-sm);
+  transform: translateY(-64px);
+  transition: transform var(--dur-s) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
 
 body {
   background: var(--bg);
@@ -226,6 +239,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
   transition: color var(--dur-s), background var(--dur-s);
 }
 .nav-links a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.nav-links a.on {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
 
 .theme-switch {
   display: flex; gap: 3px; flex-shrink: 0;
@@ -964,6 +982,13 @@ table.cyber-table {
 @media (max-width: 720px) {
   .hero { padding: 60px 0 48px; }
   .section { padding: 50px 0; }
+}
+
+/* touch devices: bring small controls up to the 44px target */
+@media (pointer: coarse) {
+  .nav-links a { padding: 12px 14px; }
+  .theme-switch button { padding: 10px 14px; }
+  .btn-sm { min-height: 44px; }
 }
 
 /* ============================================================

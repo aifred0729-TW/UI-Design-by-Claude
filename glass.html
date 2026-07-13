@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AURORA GLASS — NC//UI v3.0</title>
 <meta name="description" content="Soft-futuristic glassmorphism variant of the Night City UI kit. Frosted surfaces, fluid spring motion, aurora gradients. Dark/light mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/glass.css">
 </head>
 <body>
+
+<a class="skip" href="#main">Skip to content</a>
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
@@ -54,7 +59,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- ══════════ 01 TOKENS ══════════ -->
 <section class="section" id="tokens">
@@ -229,7 +234,7 @@
       <article class="glass arasaka-glass reveal">
         <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
           <svg width="34" height="34" viewBox="0 0 40 40" fill="var(--arasaka)" aria-hidden="true"><path d="M20 2 L38 36 L30 36 L20 16 L10 36 L2 36 Z"/><rect x="14" y="30" width="12" height="4"/></svg>
-          <div><h3>ARASAKA</h3><div class="division">COUNTER-INTEL DIVISION // 荒坂</div></div>
+          <div><h3>ARASAKA</h3><div class="division">COUNTER-INTEL DIVISION // <span lang="zh-Hant">荒坂</span></div></div>
         </div>
         <div class="a-row"><span class="k">CLEARANCE</span><span>LEVEL 4 — CRIMSON</span></div>
         <div class="a-row"><span class="k">OPERATIVE ID</span><span>AS-2077-0113</span></div>
@@ -292,7 +297,7 @@
             <div class="meter-track"><div class="meter-fill" style="width:62%"></div></div>
           </div>
           <div class="meter">
-            <div class="meter-head"><span>Upload — daemon.exe</span><span class="val" style="color:var(--primary)">78%</span></div>
+            <div class="meter-head"><span>Upload — daemon.exe</span><span class="val" style="color:var(--primary-text)">78%</span></div>
             <div class="meter-track"><div class="meter-fill gold" style="width:78%"></div></div>
           </div>
           <div class="meter">
@@ -373,20 +378,20 @@
       <div class="glass tabs reveal">
         <div class="tab-list" role="tablist" aria-label="Cyberdeck info">
           <span class="tab-glider" aria-hidden="true"></span>
-          <button class="tab-btn" role="tab" aria-selected="true" data-tab="t1">Daemons</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="t2">Hardware</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="t3">Logs</button>
+          <button class="tab-btn" id="tab-t1" role="tab" aria-selected="true" aria-controls="t1" data-tab="t1">Daemons</button>
+          <button class="tab-btn" id="tab-t2" role="tab" aria-selected="false" aria-controls="t2" data-tab="t2" tabindex="-1">Hardware</button>
+          <button class="tab-btn" id="tab-t3" role="tab" aria-selected="false" aria-controls="t3" data-tab="t3" tabindex="-1">Logs</button>
         </div>
-        <div class="tab-panel" id="t1" role="tabpanel">
-          <h4>Installed daemons</h4>
+        <div class="tab-panel" id="t1" role="tabpanel" aria-labelledby="tab-t1">
+          <h3>Installed daemons</h3>
           Icepick · Mass Vulnerability · Turret Shutdown · Datamine V3. Upload cost −2 RAM while a breach window is open.
         </div>
-        <div class="tab-panel" id="t2" role="tabpanel" hidden>
-          <h4>Deck specs</h4>
+        <div class="tab-panel" id="t2" role="tabpanel" aria-labelledby="tab-t2" hidden>
+          <h3>Deck specs</h3>
           Netwatch Netdriver MK.5 — 11 base RAM, 6 slots, +40% spread range. Buffer size 8.
         </div>
-        <div class="tab-panel" id="t3" role="tabpanel" hidden>
-          <h4>System log</h4>
+        <div class="tab-panel" id="t3" role="tabpanel" aria-labelledby="tab-t3" hidden>
+          <h3>System log</h3>
           04:12 breach OK · 04:13 trace evaded · 04:17 DATAMINE returned 1,204 eddies.
         </div>
       </div>

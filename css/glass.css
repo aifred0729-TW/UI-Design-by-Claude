@@ -5,7 +5,7 @@
    Same semantic token contract as v2.077 — different skin.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+/* fonts loaded via <link> in the document <head> (preconnect + stylesheet) */
 
 :root {
   /* signal hues — pastel-neon, softened from v2 */
@@ -15,19 +15,30 @@
   --hue-purple: #a78bfa;
   --hue-green:  #5eead4;
 
+  /* aurora backdrop hues */
+  --aurora-1: #2563eb;
+  --aurora-2: #7c3aed;
+  --aurora-3: #0891b2;
+
   /* dark (default) */
   --bg:          #0a0d1c;
   --bg-2:        #101530;
   --text:        #eef1fa;
   --text-dim:    #a3abc4;
-  --text-faint:  #616b8a;
+  --text-faint:  #7e88a6;
   --primary:     #ffd93d;
+  --primary-text: var(--primary);
   --on-primary:  #201a02;
   --accent:      #6ee7ff;
   --on-accent:   #04222b;
   --danger:      #ff6b9d;
+  --on-danger:   #2a0714;
   --success:     #5eead4;
   --arasaka:     #ff5470;
+
+  /* gradient-clipped text stops (darkened per-theme for contrast) */
+  --grad-purple: var(--hue-purple);
+  --grad-pink:   var(--hue-pink);
 
   --glass:        rgba(255, 255, 255, .055);
   --glass-strong: rgba(255, 255, 255, .09);
@@ -61,14 +72,19 @@
   --bg-2:        #e2e8f4;
   --text:        #1a2033;
   --text-dim:    #4c5670;
-  --text-faint:  #8a93ab;
+  --text-faint:  #5a6377;
   --primary:     #b28a00;
+  --primary-text: #7d6600;
   --on-primary:  #fffbe8;
-  --accent:      #0284c7;
+  --accent:      #036aa0;
   --on-accent:   #f0faff;
-  --danger:      #d6336c;
-  --success:     #0d9488;
+  --danger:      #c31e5c;
+  --on-danger:   #ffffff;
+  --success:     #0a7268;
   --arasaka:     #d90429;
+
+  --grad-purple: #6d28d9;
+  --grad-pink:   #be185d;
 
   --glass:        rgba(255, 255, 255, .5);
   --glass-strong: rgba(255, 255, 255, .72);
@@ -112,17 +128,17 @@ body {
 }
 [data-theme="light"] .aurora i { opacity: .38; }
 .aurora i:nth-child(1) {
-  background: radial-gradient(circle, #2563eb, transparent 65%);
+  background: radial-gradient(circle, var(--aurora-1), transparent 65%);
   top: -20%; left: -12%;
   animation: drift-a 26s ease-in-out infinite alternate;
 }
 .aurora i:nth-child(2) {
-  background: radial-gradient(circle, #7c3aed, transparent 65%);
+  background: radial-gradient(circle, var(--aurora-2), transparent 65%);
   bottom: -25%; right: -15%;
   animation: drift-b 32s ease-in-out infinite alternate;
 }
 .aurora i:nth-child(3) {
-  background: radial-gradient(circle, #0891b2, transparent 65%);
+  background: radial-gradient(circle, var(--aurora-3), transparent 65%);
   top: 30%; left: 45%;
   width: 40vmax; height: 40vmax;
   animation: drift-c 38s ease-in-out infinite alternate;
@@ -139,6 +155,16 @@ button { font-family: inherit; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
 
 .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+/* skip link — visually hidden until focused */
+.skip {
+  position: absolute; left: 16px; top: -64px; z-index: 200;
+  background: var(--accent); color: var(--on-accent);
+  font-family: var(--font-display); font-weight: 600; font-size: 14px;
+  padding: 12px 20px; border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.skip:focus { top: 16px; }
 
 /* glass surface primitive */
 .glass {
@@ -160,11 +186,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   pointer-events: none;
 }
 
-/* scroll reveal */
-.reveal { opacity: 0; transform: translateY(28px) scale(.985); }
-.reveal.in {
+/* scroll reveal — only hidden when JS is running (html.js set early by glass.js) */
+.js .reveal { opacity: 0; transform: translateY(28px) scale(.985); }
+.js .reveal.in {
   opacity: 1; transform: none;
-  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+  transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
 }
 
 /* ---------- Nav (floating pill) ---------- */
@@ -191,13 +217,21 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   white-space: nowrap;
 }
 .nav-logo .g {
-  background: linear-gradient(90deg, var(--accent), var(--hue-purple));
+  background: linear-gradient(90deg, var(--accent), var(--grad-purple));
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+/* 15px text needs 4.5:1 — solid accent in light theme instead of gradient */
+[data-theme="light"] .nav-logo .g {
+  background: none;
+  -webkit-text-fill-color: currentcolor;
+  color: var(--accent);
 }
 .nav-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .nav-links::-webkit-scrollbar { display: none; }
 .nav-links a {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
   font-size: 13px; font-weight: 500;
   color: var(--text-dim);
   padding: 8px 13px;
@@ -208,7 +242,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .nav-links a:hover { color: var(--text); background: var(--glass); }
 
 .theme-orb {
-  width: 38px; height: 38px; flex-shrink: 0;
+  width: 44px; height: 44px; flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid var(--glass-border);
   background: var(--glass);
@@ -253,7 +287,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   letter-spacing: -.03em;
 }
 .hero h1 .grad {
-  background: linear-gradient(100deg, var(--accent) 10%, var(--hue-purple) 55%, var(--hue-pink) 95%);
+  background: linear-gradient(100deg, var(--accent) 10%, var(--grad-purple) 55%, var(--grad-pink) 95%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -349,7 +383,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 }
 .btn-danger {
   --b-bg: linear-gradient(135deg, var(--danger), color-mix(in srgb, var(--danger) 65%, var(--hue-purple)));
-  --b-fg: #fff;
+  --b-fg: var(--on-danger);
   --b-glow: var(--glow-danger);
   border-color: transparent;
 }
@@ -385,8 +419,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .field.invalid .input { border-color: color-mix(in srgb, var(--danger) 60%, transparent); box-shadow: var(--glow-danger); }
 
 .input {
-  background: var(--glass);
-  backdrop-filter: var(--blur);
+  /* no backdrop-filter here — too many instances; slightly stronger token bg instead */
+  background: var(--glass-strong);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
   color: var(--text);
@@ -568,6 +602,7 @@ input[type="range"].range::-moz-range-thumb {
 }
 .arasaka-glass::after {
   content: '會社';
+  content: '會社' / ''; /* decorative — empty alternative text for AT */
   position: absolute; right: -6px; bottom: -30px;
   font-size: 120px; font-weight: 700; line-height: 1;
   color: color-mix(in srgb, var(--arasaka) 10%, transparent);
@@ -590,15 +625,15 @@ input[type="range"].range::-moz-range-thumb {
   font-size: 12px; font-weight: 600;
   padding: 5px 13px;
   border-radius: 999px;
-  background: var(--glass);
+  /* no backdrop-filter — badges repeat; slightly stronger token bg instead */
+  background: var(--glass-strong);
   border: 1px solid var(--glass-border);
   color: var(--text-dim);
-  backdrop-filter: var(--blur);
 }
 .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .badge.online  { color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); }
 .badge.hostile { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
-.badge.idle    { color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
+.badge.idle    { color: var(--primary-text); border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
 .badge.net     { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
 .badge .dot.pulse { animation: soft-pulse 2s var(--ease-out) infinite; }
 
@@ -618,7 +653,7 @@ input[type="range"].range::-moz-range-thumb {
 .meter-fill {
   height: 100%; border-radius: 999px;
   background: linear-gradient(90deg, var(--accent), var(--hue-purple));
-  transition: width 1s var(--ease-out);
+  transition: width var(--dur) var(--ease-out);
   position: relative;
 }
 .meter-fill.gold { background: linear-gradient(90deg, var(--primary), var(--hue-pink)); }
@@ -691,7 +726,7 @@ input[type="range"].range::-moz-range-thumb {
 }
 .tab-panel { padding: 20px 26px 26px; color: var(--text-dim); font-size: 14.5px; }
 .tab-panel[hidden] { display: none; }
-.tab-panel h4 { color: var(--text); font-size: 14px; margin-bottom: 6px; font-family: var(--font-display); }
+.tab-panel h3 { color: var(--text); font-size: 14px; margin-bottom: 6px; font-family: var(--font-display); font-weight: 600; }
 
 /* ---------- Accordion ---------- */
 .acc-item + .acc-item { border-top: 1px solid var(--glass-border); }
@@ -728,10 +763,15 @@ input[type="range"].range::-moz-range-thumb {
   display: grid; place-items: center;
   z-index: 1000;
   opacity: 0; pointer-events: none;
-  transition: opacity .35s var(--ease-out);
+  visibility: hidden; /* keeps closed modal out of the tab order */
+  transition: opacity .35s var(--ease-out), visibility 0s linear .35s;
   padding: 24px;
 }
-.modal-backdrop.show { opacity: 1; pointer-events: auto; }
+.modal-backdrop.show {
+  opacity: 1; pointer-events: auto;
+  visibility: visible;
+  transition: opacity .35s var(--ease-out), visibility 0s;
+}
 .modal {
   max-width: 440px; width: 100%;
   padding: 30px;
@@ -806,12 +846,13 @@ input[type="range"].range::-moz-range-thumb {
 .loader-bar { width: 100%; height: 5px; border-radius: 999px; background: var(--glass); overflow: hidden; position: relative; }
 .loader-bar::after {
   content: '';
-  position: absolute; top: 0; bottom: 0; width: 40%;
+  position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--accent), var(--hue-purple));
   animation: slide 1.6s var(--ease-out) infinite;
 }
-@keyframes slide { from { left: -40%; } to { left: 100%; } }
+/* compositor-only: translateX instead of animating `left` */
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 .loader-dots { display: flex; gap: 7px; }
 .loader-dots i {
   width: 9px; height: 9px; border-radius: 50%;
@@ -880,7 +921,7 @@ input[type="range"].range::-moz-range-thumb {
 }
 .footer .grad {
   font-family: var(--font-display); font-weight: 700; font-size: 15px;
-  background: linear-gradient(90deg, var(--accent), var(--hue-purple), var(--hue-pink));
+  background: linear-gradient(90deg, var(--accent), var(--grad-purple), var(--grad-pink));
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -907,6 +948,25 @@ input[type="range"].range::-moz-range-thumb {
   .section { padding: 52px 0; }
 }
 
+/* touch targets — enlarge only where a bigger hit area would alter desktop design */
+@media (pointer: coarse) {
+  .btn-sm { min-height: 44px; }
+  .input-group .affix { min-width: 44px; min-height: 44px; }
+}
+
+/* no backdrop-filter support — near-opaque surfaces keep text readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .hero-badge, .float-chip, .toast, .tip .tip-box {
+    background: color-mix(in srgb, var(--bg-2) 85%, transparent);
+  }
+  .nav-pill, .modal {
+    background: color-mix(in srgb, var(--bg-2) 92%, transparent);
+  }
+  .modal-backdrop {
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -914,6 +974,6 @@ input[type="range"].range::-moz-range-thumb {
     transition-duration: .01ms !important;
   }
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
   .aurora i { animation: none; }
 }

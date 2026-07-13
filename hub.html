@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NC//UI HUB — Design System Control Deck</title>
 <meta name="description" content="Master control deck for the Night City UI kit — HARDLINE (cyberpunk neon), CHROME (monochrome ink), CORPO (enterprise soft) and AURORA GLASS (glassmorphism) design system variants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Orbitron:wght@700;900&family=Chakra+Petch:wght@700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Orbitron:wght@700;900&family=Chakra+Petch:wght@700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 :root {
   --bg: #06070d; --text: #edf1f8; --dim: #98a2b8; --faint: #5b6478;
   --cyan: #00f0ff; --yellow: #fcee0a; --purple: #a78bfa; --pink: #ff6b9d;
   --soft-cyan: #6ee7ff;
+  --arasaka: #e5001c; --graphite: #9ea3ab;
   --border: rgba(255,255,255,.1);
   color-scheme: dark;
 }
@@ -26,6 +28,7 @@ body {
   background: var(--bg); color: var(--text);
   font-family: 'Space Grotesk', sans-serif;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex; flex-direction: column;
   overflow-x: hidden;
   transition: background .5s, color .5s;
@@ -67,8 +70,20 @@ body::after {
   font-family: 'JetBrains Mono', monospace; font-size: 11px;
   letter-spacing: .15em;
   padding: 9px 18px; border-radius: 999px;
+  min-height: 44px;
   transition: all .25s;
 }
+
+/* skip link — visually hidden until focused */
+.skip {
+  position: absolute; left: 16px; top: -64px; z-index: 10;
+  background: var(--text); color: var(--bg);
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  letter-spacing: .08em;
+  padding: 12px 20px; border-radius: 999px;
+  text-decoration: none;
+}
+.skip:focus { top: 16px; }
 .theme-btn:hover { color: var(--text); border-color: var(--dim); }
 
 .deck {
@@ -93,6 +108,8 @@ body::after {
   background: linear-gradient(90deg, var(--soft-cyan), var(--purple), var(--pink));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
+.deck-head h1 .h1-chrome { font-family: 'Chakra Petch', sans-serif; border-bottom: 4px solid var(--arasaka); }
+.deck-head h1 .h1-corpo { color: var(--graphite); }
 .deck-head p { color: var(--dim); margin-top: 14px; font-size: 16px; }
 
 .versions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
@@ -271,16 +288,18 @@ body::after {
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <div class="top">
   <div class="brand">NC<span class="c">//</span>UI HUB</div>
   <button class="theme-btn" id="theme-btn">◐ NIGHT / DAY</button>
 </div>
 
-<main class="deck">
+<main class="deck" id="main">
   <div class="deck-inner">
     <div class="deck-head">
       <div class="sys">DESIGN SYSTEM CONTROL DECK</div>
-      <h1><span class="hard">HARD</span> · <span style="font-family:'Chakra Petch',sans-serif;border-bottom:4px solid #e5001c">CHROME</span> · <span style="color:#9ea3ab">corpo</span> · <span class="soft">soft</span></h1>
+      <h1><span class="hard">HARD</span> · <span class="h1-chrome">CHROME</span> · <span class="h1-corpo">corpo</span> · <span class="soft">soft</span></h1>
       <p>One component inventory · one token contract · four visual dialects. All fully interactive, all NIGHT/DAY capable.</p>
     </div>
 

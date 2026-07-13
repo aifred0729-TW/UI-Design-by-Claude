@@ -1,6 +1,9 @@
 /* NC//UI v3.0 AURORA GLASS — interactions */
 'use strict';
 
+/* flag JS availability early — .reveal only hides when .js is present */
+document.documentElement.classList.add('js');
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -99,14 +102,27 @@ function moveGlider(btn, instant = false) {
   glider.style.height = btn.offsetHeight + 'px';
   if (instant) requestAnimationFrame(() => (glider.style.transition = ''));
 }
-$$('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    $$('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
-    $$('.tab-panel').forEach(p => p.hidden = true);
-    btn.setAttribute('aria-selected', 'true');
-    $('#' + btn.dataset.tab).hidden = false;
-    moveGlider(btn);
+const tabBtns = $$('.tab-btn');
+function selectTab(btn, focus = false) {
+  tabBtns.forEach(b => {
+    b.setAttribute('aria-selected', 'false');
+    b.tabIndex = -1; // roving tabindex — only the active tab is tabbable
   });
+  $$('.tab-panel').forEach(p => p.hidden = true);
+  btn.setAttribute('aria-selected', 'true');
+  btn.tabIndex = 0;
+  $('#' + btn.dataset.tab).hidden = false;
+  moveGlider(btn);
+  if (focus) btn.focus();
+}
+tabBtns.forEach(btn => btn.addEventListener('click', () => selectTab(btn)));
+tabList.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const i = tabBtns.indexOf(document.activeElement);
+  if (i === -1) return;
+  const dir = e.key === 'ArrowRight' ? 1 : -1;
+  selectTab(tabBtns[(i + dir + tabBtns.length) % tabBtns.length], true);
+  e.preventDefault();
 });
 addEventListener('load', () => moveGlider($('.tab-btn[aria-selected="true"]'), true));
 addEventListener('resize', () => moveGlider($('.tab-btn[aria-selected="true"]'), true));
@@ -143,6 +159,16 @@ $('#modal-confirm').addEventListener('click', () => {
 backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && backdrop.classList.contains('show')) closeModal();
+});
+/* focus trap — keep Tab cycling inside the dialog while it is open */
+backdrop.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !backdrop.classList.contains('show')) return;
+  const focusables = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', backdrop)
+    .filter(el => !el.disabled);
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+  else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
 });
 
 /* ---------- Gauges ---------- */
@@ -190,11 +216,12 @@ $$('svg.spark').forEach(svg => {
   }
   const down = svg.dataset.trend === 'down';
   const color = down ? 'var(--success)' : 'var(--accent)'; // down trace-rate is good
+  const stopColor = getComputedStyle(root).getPropertyValue(down ? '--success' : '--accent').trim();
   const gid = 'sg-' + svg.dataset.trend;
   svg.innerHTML = `
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${down ? '#5eead4' : '#6ee7ff'}" stop-opacity=".35"/>
-      <stop offset="100%" stop-color="${down ? '#5eead4' : '#6ee7ff'}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="${stopColor}" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="${stopColor}" stop-opacity="0"/>
     </linearGradient></defs>
     <path d="${d} L ${W - PAD} ${H} L ${PAD} ${H} Z" fill="url(#${gid})"/>
     <path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"
